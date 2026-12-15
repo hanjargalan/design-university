@@ -1,0 +1,3697 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design University · D. Khanjargalan</title>
+  <meta name="description" content="Design University campus on a redevelopment parcel in Ulaanbaatar's Selbe Sub-Center. Full-screen exterior & interior D5 renders and interactive architectural presentation board by D. Khanjargalan, MUST, 2026.">
+  <meta name="theme-color" content="#303a35">
+  <link rel="canonical" href="https://hanjargalan.github.io/design-university/">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design University · Architectural Portfolio">
+  <meta property="og:description" content="A 10,000 m² campus for 500–1,200 students in Ulaanbaatar's Selbe Sub-Center. Soft boundaries, colored glass entrance hall, and skylit steel truss structure.">
+  <meta property="og:url" content="https://hanjargalan.github.io/design-university/">
+  <meta property="og:image" content="https://hanjargalan.github.io/design-university/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- URW Gothic + Avant Garde Geometric Sans-Serif Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/urw-gothic" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Questrial&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#141a17',
+            ink: '#303a35',
+            green: '#234c3d',
+            forest: '#234c3d',
+            rose: '#904e55',
+            peach: '#f7996e',
+            sage: '#a7b9a0',
+            paper: '#f7f7f2',
+            stone: '#d9ddd3'
+          },
+          fontFamily: {
+            display: ['"URW Gothic"', '"URW Gothic L"', '"ITC Avant Garde Gothic Std"', '"Avant Garde"', '"Century Gothic"', '"Questrial"', '"Poppins"', 'sans-serif'],
+            sans: ['"URW Gothic"', '"URW Gothic L"', '"ITC Avant Garde Gothic Std"', '"Avant Garde"', '"Century Gothic"', '"Questrial"', '"Poppins"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/urw-gothic');
+
+    :root {
+      --ink: #303a35;
+      --green: #234c3d;
+      --rose: #904e55;
+      --peach: #f7996e;
+      --sage: #a7b9a0;
+      --paper: #f7f7f2;
+      --stone: #d9ddd3;
+      --font-arch: "URW Gothic", "URW Gothic L", "ITC Avant Garde Gothic Std", "Avant Garde", "Century Gothic", "Questrial", "Poppins", sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Strictly prevent hidden elements or modals from ever appearing on page load */
+    [hidden] {
+      display: none !important;
+    }
+
+    .lightbox-modal {
+      display: none !important;
+      background: rgba(14, 19, 17, 0.64);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity 260ms var(--ease-out);
+    }
+    .lightbox-modal.is-open {
+      display: flex !important;
+    }
+    .lightbox-modal.is-visible {
+      opacity: 1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-arch);
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-arch);
+      letter-spacing: -0.015em;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Pure background-free high-contrast typography over full-bleed renders */
+    .optical-contrast {
+      color: #ffffff;
+      text-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.88),
+        0 2px 14px rgba(0, 0, 0, 0.68),
+        0 0 28px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Fixed Header — ZERO background fill, ZERO border, ZERO blur box */
+    .site-header {
+      background: transparent !important;
+      border: 0 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 2px 14px rgba(0, 0, 0, 0.65);
+      transition: color 220ms var(--ease-out), text-shadow 220ms var(--ease-out);
+    }
+    .site-header.on-light {
+      color: var(--ink);
+      text-shadow: 0 1px 2px rgba(247, 247, 242, 0.98), 0 2px 12px rgba(247, 247, 242, 0.95);
+    }
+
+    /* Background-Free Top-Right Project Brief Floating Rows */
+    .brief-dropdown {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transform-origin: top right;
+      transition: opacity 220ms var(--ease-out), transform 240ms var(--ease-out);
+    }
+    .brief-dropdown.is-collapsed {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+    }
+
+    /* Ultra-light corner feathering strictly behind bottom-left render caption */
+    .micro-corner-feather {
+      background: radial-gradient(ellipse at 0% 100%, rgba(14, 19, 17, 0.38) 0%, rgba(14, 19, 17, 0.12) 48%, rgba(14, 19, 17, 0) 74%);
+    }
+
+    /* Full-Screen Render Crossfade (Smooth 20s Auto-Cycle) */
+    .stage-img {
+      transition: opacity 480ms var(--ease-out), transform 700ms var(--ease-out);
+      will-change: opacity, transform;
+    }
+    .stage-img.is-fading {
+      opacity: 0.22;
+      transform: scale(1.012);
+    }
+
+    /* Subtle Autoplay Progress Underline */
+    @keyframes slideTimerFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .tab-progress-track {
+      position: relative;
+      overflow: hidden;
+    }
+    .tab-progress-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #f7996e;
+      transform-origin: left center;
+      animation: slideTimerFill var(--cycle-ms, 8000ms) linear forwards;
+    }
+    .is-paused .tab-progress-bar {
+      animation-play-state: paused;
+    }
+
+    /* ==================== INTACT ARCHITECTURAL PRESENTATION BOARD VIEWPORT ==================== */
+    .board-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: #ebeee6;
+      background-image: radial-gradient(rgba(48, 58, 53, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1.5px solid #303a35;
+      box-shadow: 0 24px 64px -18px rgba(35, 46, 40, 0.22);
+      user-select: none;
+    }
+
+    /* Component Region Hotspots Overlaid Directly on the Intact Presentation Board */
+    .board-region {
+      position: absolute;
+      border: 1.5px solid transparent;
+      background: transparent;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition:
+        border-color 180ms var(--ease-out),
+        background-color 180ms var(--ease-out),
+        box-shadow 200ms var(--ease-out),
+        transform 200ms var(--ease-out);
+    }
+
+    .board-region:hover,
+    .board-region:focus-visible {
+      border-color: #f7996e;
+      background: rgba(247, 153, 110, 0.10);
+      box-shadow:
+        0 0 0 1.5px rgba(35, 76, 61, 0.9),
+        0 14px 32px rgba(20, 26, 23, 0.25);
+      z-index: 20;
+    }
+
+    /* Pure 60fps GPU-Accelerated Shared-Element Zoom Animator (Zero layout reflow / stutter) */
+    .modal-gpu-animator {
+      will-change: transform, opacity;
+      transform-origin: center center;
+      transition:
+        transform 340ms cubic-bezier(0.2, 0.88, 0.24, 1),
+        opacity 240ms ease-out;
+    }
+
+    /* Edit Zones Mode (Drag & Resize Hotspot Rectangles onto any custom board layout) */
+    .board-hotspot-layer.edit-mode .board-region {
+      border: 2px dashed #904e55 !important;
+      background: rgba(247, 153, 110, 0.16) !important;
+      cursor: move !important;
+      pointer-events: auto !important;
+    }
+    .region-resize-handle {
+      display: none;
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: #f7996e;
+      border: 2px solid #234c3d;
+      cursor: nwse-resize;
+    }
+    .board-hotspot-layer.edit-mode .region-resize-handle {
+      display: block;
+    }
+
+    .region-floating-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      max-width: calc(100% - 16px);
+      padding: 5px 10px;
+      background: rgba(35, 76, 61, 0.94);
+      color: #ffffff;
+      border-left: 3px solid #f7996e;
+      border-radius: 5px;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    .board-region:hover .region-floating-label,
+    .board-region:focus-visible .region-floating-label,
+    .board-hotspot-layer.edit-mode .region-floating-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Integrated Concept Companion Drawer (Survey Research + Capacity & GFA) */
+    .concept-companion {
+      transition: transform 380ms var(--ease-out), opacity 300ms var(--ease-out);
+    }
+    .concept-companion.is-closed {
+      opacity: 0;
+      transform: translateX(24px);
+      pointer-events: none;
+    }
+
+    /* ==================== BACKGROUND-FREE HIGH-CONTRAST TRANSPARENT PNG MINIMAP ==================== */
+    .transparent-plan-minimap {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .crisp-plan-png {
+      /* Strong dark drop-shadow makes pure white transparent PNG wall lines crystal-clear over any render */
+      filter:
+        drop-shadow(0 1px 3px rgba(0, 0, 0, 0.96))
+        drop-shadow(0 2px 9px rgba(0, 0, 0, 0.82))
+        drop-shadow(0 0 18px rgba(0, 0, 0, 0.55));
+    }
+
+    @keyframes camPulse {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.55); }
+    }
+    .cam-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: camPulse 2.1s infinite ease-in-out;
+    }
+
+    /* Deep-Zoom Fullscreen Render Modal */
+    #pzStage {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    #pzStage.is-panning {
+      cursor: grabbing;
+    }
+    #pzImage {
+      transform-origin: 0 0;
+      will-change: transform;
+      max-width: none;
+      max-height: none;
+      filter: drop-shadow(0 26px 56px rgba(0, 0, 0, 0.65));
+    }
+
+    body.is-dragging::after {
+      content: "Drop your Presentation Board image, Floor Plans (PNG/WebP), or WEBSITE folder anywhere";
+      position: fixed;
+      inset: 16px;
+      z-index: 120;
+      background: rgba(35, 76, 61, 0.94);
+      border: 3px dashed #f7996e;
+      border-radius: 20px;
+      color: #ffffff;
+      font-family: var(--font-arch);
+      font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      pointer-events: none;
+    }
+
+    /* ==================== QR HOOK: LIVING BIRD'S-EYE AERIAL INTRO & CLOUD TRANSITION ==================== */
+    @keyframes aerialDroneGlide {
+      0% {
+        transform: scale(1.02) translate3d(0%, 0%, 0);
+      }
+      50% {
+        transform: scale(1.085) translate3d(-1.2%, -0.8%, 0);
+      }
+      100% {
+        transform: scale(1.04) translate3d(1.1%, 0.6%, 0);
+      }
+    }
+
+    .aerial-living-img {
+      will-change: transform;
+      animation: aerialDroneGlide 24s ease-in-out infinite alternate;
+    }
+
+    .intro-vignette {
+      background:
+        linear-gradient(180deg, rgba(14, 19, 17, 0.72) 0%, rgba(14, 19, 17, 0.34) 26%, rgba(14, 19, 17, 0.0) 46%, rgba(14, 19, 17, 0.0) 74%, rgba(14, 19, 17, 0.68) 100%);
+    }
+
+    .intro-hud-card {
+      background: rgba(20, 26, 23, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26);
+    }
+
+    @keyframes tourBtnPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(247, 153, 110, 0.55), 0 18px 48px rgba(0, 0, 0, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(247, 153, 110, 0), 0 22px 56px rgba(0, 0, 0, 0.68);
+      }
+    }
+
+    .tour-cta-btn {
+      background: linear-gradient(135deg, rgba(35, 76, 61, 0.92) 0%, rgba(24, 48, 39, 0.96) 100%);
+      border: 1.5px solid #f7996e;
+      animation: tourBtnPulse 2.8s infinite ease-in-out;
+      transition: transform 240ms var(--ease-out), background 240ms var(--ease-out), color 240ms var(--ease-out);
+    }
+    .tour-cta-btn:hover,
+    .tour-cta-btn:focus-visible {
+      background: #f7996e;
+      color: #141a17;
+      transform: translateY(-2px) scale(1.025);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .stage-img, .board-transform-layer, .concept-companion { transition: none !important; }
+      .cam-pulse-ring, .aerial-living-img, .tour-cta-btn { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-peach selection:text-ink overflow-x-hidden">
+
+  <!-- ==================== 0. QR HOOK: BIRD'S-EYE CAMPUS AERIAL INTRO OVERLAY ==================== -->
+  <section id="aerialIntroOverlay"
+           aria-label="Selbe Sub-Center & Campus Masterplan Aerial Intro"
+           class="fixed inset-0 z-50 w-full h-[100svh] overflow-hidden bg-abyss text-white select-none flex flex-col justify-between">
+
+    <!-- Living Bird's-Eye Render Layer (Slow Drone Motion) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <img id="aerialIntroImg"
+           alt="Bird's-eye aerial view of the Design University campus in Selbe Sub-Center"
+           class="aerial-living-img w-full h-full object-cover object-center">
+    </div>
+
+    <!-- Real-Time Floating High-Altitude Clouds & Cloud Shadows Canvas -->
+    <canvas id="introAmbientCloudCanvas"
+            class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Atmospheric Vignette for Mobile QR Readability -->
+    <div class="intro-vignette absolute inset-0 pointer-events-none"></div>
+
+    <!-- Top Block: Altitude Bar + Title & Short Research Texts Moved UP so Center School Render Stays 100% Unobstructed -->
+    <div class="relative z-10 max-w-[1560px] w-full mx-auto px-5 sm:px-9 pt-4 sm:pt-6 flex flex-col items-center text-center pointer-events-none">
+      <div class="w-full flex items-center justify-between gap-3 optical-contrast mb-2 sm:mb-3">
+        <div class="flex items-center gap-2 text-[10px] sm:text-xs font-display font-bold tracking-[0.22em] uppercase">
+          <span class="w-2 h-2 rounded-full bg-peach inline-block"></span>
+          <span>SELBE SUB-CENTER · ULAANBAATAR</span>
+        </div>
+        <div class="text-[10px] sm:text-xs font-display font-semibold tracking-[0.18em] uppercase text-sage">
+          AERIAL CAMPUS VIEW · MUST 2026
+        </div>
+      </div>
+
+      <p class="text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.26em] text-peach mb-1 optical-contrast">
+        Urban Redevelopment &amp; Shared Academic Masterplan
+      </p>
+      <h1 class="text-2xl sm:text-4xl lg:text-[44px] font-display font-bold tracking-tight text-white leading-[1.05] optical-contrast">
+        DESIGN UNIVERSITY
+      </h1>
+      <p class="mt-1.5 text-[11px] sm:text-sm text-white/95 max-w-2xl leading-snug optical-contrast">
+        Anchored inside Ulaanbaatar’s <strong>Selbe 20-Minute City</strong> redevelopment parcel — connecting riverfront green corridors, public plazas, and an open multi-university campus.
+      </p>
+
+      <!-- Compact Upper 2-Column Research Summary -->
+      <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 w-full max-w-3xl text-left pointer-events-auto">
+        <div class="intro-hud-card rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-[10px] font-display font-bold uppercase tracking-[0.18em] text-peach">01 · Selbe Sub-Center</span>
+            <span class="text-[10px] font-display font-bold uppercase tracking-[0.12em] text-sage">158 ha · 20-Min City</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-white/90 leading-snug">
+            Walkable, transit-linked green riverfront district placing everyday services, parks, and higher education within 20 minutes.
+          </p>
+        </div>
+
+        <div class="intro-hud-card rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-[10px] font-display font-bold uppercase tracking-[0.18em] text-peach">02 · Campus Planning</span>
+            <span class="text-[10px] font-display font-bold uppercase tracking-[0.12em] text-sage">500 → 800 → 1,200</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-white/90 leading-snug">
+            Soft-boundary ≈ 10,000 m² Design University linking pedestrian green axes straight into skylit studios and galleries.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear Unobstructed Center Window for Bird's-Eye School Building + Lower-Center CTA Button -->
+    <div class="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-9 pb-7 sm:pb-10 mt-auto flex flex-col items-center text-center">
+      <button id="startCampusTourBtn"
+              type="button"
+              class="tour-cta-btn group rounded-full px-7 sm:px-10 py-3.5 sm:py-4 text-white font-display font-bold text-xs sm:text-sm tracking-[0.24em] uppercase flex items-center gap-3.5 cursor-pointer">
+        <span>DESIGN UNIVERSITY TOUR</span>
+        <svg class="w-4 h-4 text-peach group-hover:text-abyss transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/>
+        </svg>
+      </button>
+      <span class="mt-2 text-[10px] font-display uppercase tracking-[0.2em] text-white/75 optical-contrast">
+        Descend through the clouds to campus level
+      </span>
+    </div>
+  </section>
+
+  <!-- Full-Screen Volumetric Cloud Engulf & Parting Transition Canvas -->
+  <canvas id="cloudTransitionCanvas"
+          hidden
+          class="fixed inset-0 z-[60] w-full h-full pointer-events-none"></canvas>
+
+  <!-- ==================== 1. FIXED BACKGROUND-FREE TOP NAVIGATION BAR ==================== -->
+  <header id="siteHeader" class="site-header fixed top-0 inset-x-0 z-40 pointer-events-none">
+    <div class="max-w-[1760px] mx-auto px-5 sm:px-9 pt-5 pb-2 flex items-start justify-between gap-4">
+
+      <!-- Left: Brand + Primary Section Links -->
+      <div class="pointer-events-auto flex flex-wrap items-center gap-x-8 gap-y-2">
+        <a href="#exterior" class="flex items-center gap-2.5 text-xs sm:text-sm font-display font-bold tracking-[0.2em] uppercase hover:text-peach transition-colors">
+          <span class="w-2 h-2 rounded-full bg-peach inline-block"></span>
+          <span>DESIGN UNIVERSITY</span>
+        </a>
+
+        <nav aria-label="Primary sections" class="flex items-center gap-5 sm:gap-7 text-[11px] sm:text-xs font-display font-semibold tracking-[0.17em] uppercase">
+          <button id="replayAerialIntroBtn" type="button" class="uppercase tracking-[0.17em] font-semibold text-peach hover:text-white transition-colors cursor-pointer">
+            Aerial Intro
+          </button>
+          <a href="#exterior" class="hover:text-peach transition-colors">Exterior</a>
+          <a href="#board" class="hover:text-peach transition-colors">Board</a>
+          <a href="#interior" class="hover:text-peach transition-colors">Interior</a>
+        </nav>
+      </div>
+
+      <!-- Right: Background-Free High-Contrast "Project Brief ▾" Floating List -->
+      <div id="heroBriefWrapper" class="pointer-events-auto relative flex flex-col items-end text-right transition-opacity duration-200">
+        <button id="briefTriggerBtn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="briefDropdownList"
+                class="optical-contrast bg-transparent border-0 p-0 text-xs sm:text-[13px] font-display font-bold tracking-[0.18em] uppercase flex items-center gap-2 cursor-pointer hover:text-peach transition-colors">
+          <span>Project Brief</span>
+          <span id="briefArrowIcon" class="inline-block text-peach transition-transform duration-200">▾</span>
+        </button>
+
+        <!-- Pure Floating Typographic Rows — NO opaque card box, NO solid fill -->
+        <div id="briefDropdownList"
+             class="brief-dropdown is-collapsed mt-3 w-[min(90vw,360px)] text-right optical-contrast select-text">
+          <dl class="space-y-2 pt-1">
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.2em] text-peach font-bold">Location</dt>
+              <dd class="text-xs sm:text-[13px] font-medium leading-snug">Selbe Sub-Center, Ulaanbaatar (20-min city parcel)</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.2em] text-peach font-bold">Student Capacity</dt>
+              <dd class="text-xs sm:text-[13px] font-medium leading-snug">500 → 800 → 1,200 students</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.2em] text-peach font-bold">Gross Floor Area</dt>
+              <dd class="text-xs sm:text-[13px] font-medium leading-snug">≈ 10,000 m²</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.2em] text-peach font-bold">Massing</dt>
+              <dd class="text-xs sm:text-[13px] font-medium leading-snug">Three split-level blocks (B1, B2, B3)</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.2em] text-peach font-bold">Peak Height</dt>
+              <dd class="text-xs sm:text-[13px] font-medium leading-snug">+16.20 m steel truss roof (+13.70 m skylight)</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.2em] text-peach font-bold">Footprint</dt>
+              <dd class="text-xs sm:text-[13px] font-medium leading-snug">≈ 88 × 128 m</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== SECTION 1: FULL-SCREEN EXTERIOR SHOWCASE (#exterior) ==================== -->
+    <section id="exterior" aria-label="Exterior Render Showcase" class="relative w-full h-[100svh] min-h-[600px] bg-abyss overflow-hidden select-none">
+      <!-- 100% Unobstructed Full-Bleed Render (ext-02 FIRST) -->
+      <img id="extStageImg"
+           alt="Stepped Campus Massing & Entrance Facade"
+           class="stage-img absolute inset-0 w-full h-full object-cover object-center cursor-zoom-in">
+
+      <div class="micro-corner-feather absolute inset-x-0 bottom-0 h-48 pointer-events-none"></div>
+
+      <!-- Bottom Background-Free High-Contrast Caption & Controls -->
+      <div class="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-9 pb-6 sm:pb-8 pointer-events-none">
+        <div class="max-w-[1760px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-5">
+
+          <div class="pointer-events-auto max-w-2xl optical-contrast">
+            <div class="flex items-center gap-3 text-xs font-display font-bold tracking-[0.2em] uppercase mb-1">
+              <span id="extIndexLabel" class="text-peach">01 / 07</span>
+              <span class="opacity-50">—</span>
+              <span class="text-white/95">Selbe Sub-Center · Ulaanbaatar</span>
+            </div>
+            <h1 id="extTitle" class="text-2xl sm:text-4xl lg:text-[42px] font-display font-bold leading-[1.08] text-white">
+              Stepped Campus Massing &amp; Entrance Facade
+            </h1>
+            <p id="extSubtitle" class="text-xs sm:text-sm text-white/95 mt-1.5 max-w-xl leading-relaxed">
+              Stepped campus volumes opening toward the public square with colored glazing and brick wings.
+            </p>
+          </div>
+
+          <div class="pointer-events-auto flex flex-wrap items-center gap-4 sm:gap-5 optical-contrast">
+            <div id="extIndicators" role="tablist" aria-label="Select exterior render" class="flex items-center gap-2.5 text-xs font-display font-bold tracking-[0.14em]">
+            </div>
+
+            <span class="text-white/35">|</span>
+
+            <div class="flex items-center gap-2.5">
+              <button id="extAutoBtn" type="button" aria-label="Pause or resume 8-second exterior slideshow"
+                      title="Auto-switching every 8s (Click to pause/play)"
+                      class="px-2 py-1 text-[10px] font-display font-bold uppercase tracking-[0.15em] text-peach hover:text-white transition-colors cursor-pointer">
+                AUTO 8s ❚❚
+              </button>
+              <button id="extPrevBtn" type="button" aria-label="Previous exterior render"
+                      class="p-1.5 hover:text-peach transition-colors active:scale-90 cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button id="extNextBtn" type="button" aria-label="Next exterior render"
+                      class="p-1.5 hover:text-peach transition-colors active:scale-90 cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <button id="extZoomBtn" type="button" aria-label="Inspect exterior render fullscreen"
+                      class="p-1.5 hover:text-peach transition-colors active:scale-90 cursor-pointer" title="Inspect Fullscreen">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: INTACT ARCHITECTURAL PRESENTATION BOARD (#board) ==================== -->
+    <section id="board" data-light-section="true" class="py-12 sm:py-16 lg:py-20 bg-paper text-ink border-t border-b border-stone">
+      <div class="max-w-[1760px] mx-auto px-3 sm:px-8">
+
+        <!-- Section Header + Quick Load Full Presentation Board Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 px-1">
+          <div>
+            <p class="text-[11px] font-display uppercase tracking-[0.22em] text-rose font-bold mb-1">
+              Full Presentation Sheet · Direct Ultra-HD Drawing Transition
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-display font-bold text-forest leading-tight">
+              Architectural Presentation Board
+            </h2>
+            <p class="text-xs sm:text-sm text-ink/75 mt-1 max-w-3xl">
+              Hover over any region on the board to highlight it, then click to transition smoothly straight into its <strong>high-resolution architectural drawing</strong>. Clicking <strong>Concept</strong> displays Survey Research &amp; Capacity/GFA alongside the sheet.
+            </p>
+          </div>
+
+          <div id="boardAdminControls" class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="loadBoardImgBtn" type="button"
+                    class="px-4 py-1.5 rounded-full text-xs font-display uppercase tracking-[0.13em] font-bold bg-forest text-white hover:bg-ink transition-colors cursor-pointer">
+              🖼 Load Final Board (DESIGN UNIVERSITY DONE.jpg)
+            </button>
+            <button id="adjustZonesBtn" type="button"
+                    class="px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-[0.13em] font-bold border border-ink/30 hover:border-rose hover:text-rose transition-colors cursor-pointer">
+              Adjust Zones
+            </button>
+            <button id="exportZonesBtn" type="button" hidden
+                    class="px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-[0.13em] font-bold bg-rose text-white hover:bg-ink transition-colors cursor-pointer">
+              Copy Zones JSON
+            </button>
+            <input id="masterBoardFileInput" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+
+        <!-- Component Quick-Select Pills Bar -->
+        <div id="boardQuickNav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 px-1">
+        </div>
+
+        <!-- ==================== INTACT SINGLE-SHEET PRESENTATION BOARD VIEWPORT ==================== -->
+        <div id="boardViewport" class="board-viewport rounded-xl">
+          <div class="relative w-full">
+            <img id="intactBoardImg"
+                 alt="Design University Final Architectural Presentation Board"
+                 class="w-full h-auto block select-none"
+                 draggable="false">
+
+            <!-- Overlaid Component Regions: Clicking any region smoothly FLIP-transitions straight into its Ultra-HD drawing -->
+            <div id="boardHotspotLayer" class="board-hotspot-layer absolute inset-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Board Hint Bar -->
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-display uppercase tracking-[0.14em] text-ink/65">
+          <span>Click any region on the board to transition straight into its Ultra-HD sheet (up to 8× deep zoom)</span>
+          <span id="boardStatusNote">Interactive Presentation Sheet · Tap or click any drawing to inspect</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: FULL-SCREEN INTERIOR SHOWCASE + TRANSPARENT PNG FLOOR PLAN MINIMAP (#interior) ==================== -->
+    <section id="interior" aria-label="Interior Render Showcase with Transparent PNG Floor Plan Minimap" class="relative w-full h-[100svh] min-h-[640px] bg-abyss overflow-hidden select-none">
+      <img id="intStageImg"
+           alt="Central Hall"
+           class="stage-img absolute inset-0 w-full h-full object-cover object-center cursor-zoom-in">
+
+      <div class="micro-corner-feather absolute inset-x-0 bottom-0 h-44 pointer-events-none"></div>
+
+      <!-- TOP-LEFT: Background-Free High-Contrast Room Title, Level Indicator & 1-Line Caption -->
+      <div class="absolute top-16 sm:top-20 left-5 sm:left-9 z-20 max-w-[52vw] sm:max-w-xl pointer-events-none optical-contrast">
+        <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs font-display font-bold uppercase tracking-[0.18em] mb-1">
+          <span id="intCounter" class="text-peach">INT 01 / 08</span>
+          <span class="opacity-45">·</span>
+          <span id="intLevelBadge" class="text-sage">L1 · +0.20 m</span>
+        </div>
+        <h2 id="intTitle" class="text-2xl sm:text-4xl font-display font-bold text-white leading-tight">
+          Central Hall
+        </h2>
+        <p id="intDesc" class="hidden sm:block text-xs sm:text-sm text-white/95 mt-1.5 max-w-lg leading-relaxed">
+          Ø610 columns, steel roof trusses, and natural daylight from the sloped skylight.
+        </p>
+      </div>
+
+      <!-- TOP-RIGHT: Background-Free High-Contrast Transparent PNG Floor Plan Minimap -->
+      <div class="transparent-plan-minimap absolute top-14 sm:top-16 right-4 sm:right-9 z-20 w-[168px] sm:w-[225px] lg:w-[255px] pointer-events-auto">
+        <div class="flex items-center justify-between gap-2 mb-1.5 px-0.5 optical-contrast">
+          <span id="minimapFloorText" class="text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.16em] text-white/95 truncate">
+            1F PLAN · +0.20 / +1.20 M
+          </span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-floor-btn="1" class="text-xs font-display font-bold tracking-[0.14em] text-peach border-b-2 border-peach pb-0.5 cursor-pointer">1F</button>
+            <button type="button" data-floor-btn="2" class="text-xs font-display font-bold tracking-[0.14em] text-white/70 hover:text-white pb-0.5 cursor-pointer">2F</button>
+            <button type="button" data-floor-btn="3" class="text-xs font-display font-bold tracking-[0.14em] text-white/70 hover:text-white pb-0.5 cursor-pointer">3F</button>
+          </div>
+        </div>
+
+        <div id="minimapPlanBox" class="relative w-full select-none" style="aspect-ratio: 0.84 / 1;">
+          <img id="minimapPlanPng"
+               alt="Transparent high-contrast architectural floor plan minimap"
+               class="crisp-plan-png block w-full h-full pointer-events-none select-none">
+
+          <!-- Camera Viewing Cone & Clickable Camera Pins Overlaid 1:1 on the Transparent PNG Floor Plan -->
+          <svg id="minimapOverlaySvg" viewBox="0 0 100 119" class="absolute inset-0 w-full h-full overflow-visible" aria-label="Interior camera positions">
+            <defs>
+              <radialGradient id="camConeGrad" cx="0%" cy="50%" r="100%">
+                <stop offset="0%" stop-color="#f7996e" stop-opacity="0.95"/>
+                <stop offset="65%" stop-color="#f7996e" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#f7996e" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.92"/>
+              </filter>
+            </defs>
+            <g id="minimapConeGroup"></g>
+            <g id="minimapPinsGroup" filter="url(#pinShadow)"></g>
+          </svg>
+        </div>
+
+        <!-- Quick Cone-Direction Nudge Bar (Visible when Aim Cone mode is toggled; pins stay 100% locked) -->
+        <div id="coneRotateToolbar" hidden class="mt-2 flex items-center justify-end gap-1.5 optical-contrast">
+          <button id="coneRotLeftBtn" type="button"
+                  class="px-2 py-1 rounded bg-abyss/80 border border-white/25 hover:border-peach text-[11px] font-display font-bold text-white cursor-pointer"
+                  title="Rotate viewing direction -15°">
+            ↺ -15°
+          </button>
+          <button id="coneRotRightBtn" type="button"
+                  class="px-2 py-1 rounded bg-abyss/80 border border-white/25 hover:border-peach text-[11px] font-display font-bold text-white cursor-pointer"
+                  title="Rotate viewing direction +15°">
+            ↻ +15°
+          </button>
+          <button id="togglePinUnlockBtn" type="button"
+                  class="px-2 py-1 rounded bg-abyss/80 border border-white/25 hover:border-peach text-[10px] font-display font-bold text-sage cursor-pointer"
+                  title="Pins are locked by default so only direction changes">
+            🔒 Pins Locked
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Background-Free Room Selector & Prev/Next/Zoom -->
+      <div class="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-9 pb-6 sm:pb-8 pointer-events-none">
+        <div class="max-w-[1760px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div id="intRoomPills" role="tablist" aria-label="Select interior render"
+               class="pointer-events-auto flex items-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-1 optical-contrast">
+          </div>
+
+          <div class="pointer-events-auto flex items-center gap-2.5 optical-contrast self-end md:self-auto">
+            <button id="intAutoBtn" type="button" aria-label="Pause or resume 8-second interior slideshow"
+                    title="Auto-switching every 8s (Click to pause/play)"
+                    class="px-2 py-1 text-[10px] font-display font-bold uppercase tracking-[0.15em] text-peach hover:text-white transition-colors cursor-pointer">
+              AUTO 8s ❚❚
+            </button>
+            <button id="intPrevBtn" type="button" aria-label="Previous interior render" class="p-1.5 hover:text-peach transition-colors cursor-pointer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="intNextBtn" type="button" aria-label="Next interior render" class="p-1.5 hover:text-peach transition-colors cursor-pointer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="intZoomBtn" type="button" aria-label="Inspect interior render fullscreen" class="p-1.5 hover:text-peach transition-colors cursor-pointer" title="Inspect Fullscreen">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5. CLEAN MINIMAL FOOTER (EXACT TEXT, NO EXTRA LINKS) ==================== -->
+  <footer class="bg-ink text-white py-9 border-t border-white/10">
+    <div class="max-w-[1760px] mx-auto px-5 sm:px-9 text-center">
+      <p class="font-display text-sm sm:text-base tracking-[0.08em] text-white/95">
+        D. Khanjargalan, MUST, Design University, 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. FLOATING LOCAL PREVIEW LOADER (AUTO-HIDDEN ON GITHUB.IO) ==================== -->
+  <div id="localLoaderHelper" class="fixed bottom-4 left-4 z-[55] flex flex-wrap items-center gap-1.5 bg-abyss/90 backdrop-blur-md border border-white/20 rounded-full p-1.5 pr-2.5 text-white shadow-2xl max-w-[calc(100vw-2rem)]">
+    <button id="pickAerialDirectBtn" type="button"
+            class="rounded-full bg-sage text-abyss hover:bg-white px-3.5 py-1.5 text-xs font-display font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+            title="Pick your new bird's-eye campus aerial render for the QR intro screen">
+      ☁️ 0. Load Aerial Intro
+    </button>
+    <button id="pickFolderBtn" type="button"
+            class="rounded-full bg-peach text-ink hover:bg-white px-3.5 py-1.5 text-xs font-display font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap">
+      📁 1. Load WEBSITE Folder
+    </button>
+    <button id="pickBoardDirectBtn" type="button"
+            class="rounded-full bg-forest hover:bg-white hover:text-ink border border-peach/60 text-white px-3.5 py-1.5 text-xs font-display font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+            title="Pick board_preview.jpg or your final full presentation board JPG/PNG/WebP directly">
+      🖼 2. Load Board Image
+    </button>
+    <button id="adjustPinsBtn" type="button"
+            class="rounded-full bg-white/10 hover:bg-peach hover:text-ink text-white px-3 py-1.5 text-[11px] font-display font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+            title="Click anywhere on minimap to aim camera cone direction while keeping all pin positions locked">
+      🧭 Aim Cone
+    </button>
+    <button id="copyPinsBtn" type="button" hidden
+            class="rounded-full bg-rose hover:bg-white hover:text-ink text-white px-3 py-1.5 text-[11px] font-display font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap">
+      Copy Pins JSON
+    </button>
+    <button id="dismissLoaderBtn" type="button" aria-label="Hide loader"
+            class="w-6 h-6 rounded-full hover:bg-white/15 text-white/75 hover:text-white text-sm flex items-center justify-center cursor-pointer shrink-0">
+      ×
+    </button>
+    <input id="aerialFileInput" type="file" accept="image/*" hidden>
+    <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+    <input id="multiFilesInput" type="file" accept="image/*" multiple hidden>
+  </div>
+
+  <div id="assetToast" hidden
+       class="fixed bottom-16 left-4 z-40 rounded-full bg-forest text-white border border-peach px-4 py-2 text-xs font-display font-bold tracking-wider shadow-2xl">
+  </div>
+
+  <!-- ==================== 7. FULLSCREEN ULTRA-HD DRAWING & RENDER VIEWER (SHADED BACKDROP + GPU TRANSITION) ==================== -->
+  <div id="renderModal"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Fullscreen high-resolution viewer"
+       hidden
+       class="lightbox-modal fixed inset-0 z-50 flex-col select-none">
+
+    <!-- Top Translucent Viewer Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-3 bg-abyss/80 backdrop-blur-md text-white border-b border-white/15 z-20 pointer-events-auto">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="modalBackBoardBtn" type="button" hidden
+                class="px-3 py-1.5 rounded-full bg-forest hover:bg-peach hover:text-ink text-white text-xs font-display font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer shrink-0">
+          ← Back to Board
+        </button>
+        <span id="modalCount" class="text-xs font-display font-bold tracking-[0.2em] text-peach shrink-0">01 / 07</span>
+        <span class="text-white/30">|</span>
+        <h3 id="modalTitle" class="text-sm sm:text-base font-display font-bold truncate">High-Resolution Inspection</h3>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="modalToggleConceptBtn" type="button" hidden
+                class="px-3 py-1.5 rounded-full bg-peach text-ink hover:bg-white text-xs font-display font-bold uppercase tracking-[0.11em] transition-colors cursor-pointer">
+          Survey &amp; Capacity / GFA
+        </button>
+        <button id="modalZoomOutBtn" type="button" aria-label="Zoom out"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-peach hover:text-ink text-base font-bold flex items-center justify-center transition-colors cursor-pointer">
+          −
+        </button>
+        <button id="modalResetZoomBtn" type="button"
+                class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-peach hover:text-ink text-xs font-display font-bold tracking-wider transition-colors cursor-pointer">
+          100%
+        </button>
+        <button id="modalZoomInBtn" type="button" aria-label="Zoom in"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-peach hover:text-ink text-base font-bold flex items-center justify-center transition-colors cursor-pointer">
+          +
+        </button>
+        <button id="modalCloseBtn" type="button" aria-label="Close fullscreen viewer"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-peach hover:text-ink text-xl leading-none flex items-center justify-center transition-colors cursor-pointer">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Viewer Stage + Integrated Concept Companion Drawer -->
+    <div class="relative flex-1 w-full flex flex-col lg:flex-row overflow-hidden">
+      <div id="pzStage" class="modal-gpu-animator relative flex-1 w-full h-full overflow-hidden">
+        <img id="pzImage" alt="" draggable="false" class="block select-none">
+
+        <button id="modalPrevBtn" type="button" aria-label="Previous image"
+                class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-peach hover:text-ink text-white flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="modalNextBtn" type="button" aria-label="Next image"
+                class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/55 hover:bg-peach hover:text-ink text-white flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Integrated Concept Companion Drawer (Opens Automatically on Concept Board Region) -->
+      <aside id="conceptCompanionPanel"
+             hidden
+             aria-label="Concept Companion: Design School Survey Research & Capacity Growth"
+             class="concept-companion is-closed w-full lg:w-[430px] xl:w-[460px] max-h-[45vh] lg:max-h-none bg-abyss/98 text-white border-t lg:border-t-0 lg:border-l border-peach/40 shadow-2xl overflow-y-auto p-4 sm:p-5 select-text shrink-0 z-20">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/15">
+          <div>
+            <p class="text-[10px] font-display uppercase tracking-[0.2em] text-peach font-bold">
+              Concept Companion Data
+            </p>
+            <h4 class="text-base sm:text-lg font-display font-bold text-white leading-snug">
+              Survey Research &amp; Capacity / GFA
+            </h4>
+          </div>
+          <button id="closeConceptPanelBtn" type="button" aria-label="Close Concept Data Panel"
+                  class="w-7 h-7 rounded-full bg-white/10 hover:bg-peach hover:text-ink text-white text-lg leading-none flex items-center justify-center transition-colors cursor-pointer shrink-0">
+            ×
+          </button>
+        </div>
+
+        <!-- PART A: DESIGN SCHOOL SURVEY RESEARCH (n = 18 Design Students) -->
+        <div class="mt-4">
+          <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-[0.15em] mb-2.5">
+            <span class="text-sage font-bold">A · Design School Survey Research</span>
+            <span class="px-2 py-0.5 rounded bg-rose/80 text-white font-bold text-[10px]">n = 18 Students</span>
+          </div>
+          <p class="text-xs text-white/80 leading-relaxed mb-3">
+            Student needs identified in the Design University survey directly shaped the soft-boundary spatial program:
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="bg-white/5 rounded-lg p-2.5 border border-white/10">
+              <div class="flex items-center justify-between font-display font-bold text-white">
+                <span>01 · Open Studio &amp; Gallery Link</span>
+                <span class="text-peach">89% (16/18)</span>
+              </div>
+              <p class="text-[11px] text-white/75 mt-0.5">
+                Main entrance (+0.20 m) opens directly onto studios &amp; student galleries.
+              </p>
+              <div class="mt-1.5 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-peach rounded-full" style="width: 89%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white/5 rounded-lg p-2.5 border border-white/10">
+              <div class="flex items-center justify-between font-display font-bold text-white">
+                <span>02 · Soft Boundaries &amp; Peer Critique</span>
+                <span class="text-sage">83% (15/18)</span>
+              </div>
+              <p class="text-[11px] text-white/75 mt-0.5">
+                Open pin-up critique spaces pair faculty zones, classrooms &amp; central hall.
+              </p>
+              <div class="mt-1.5 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-sage rounded-full" style="width: 83%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white/5 rounded-lg p-2.5 border border-white/10">
+              <div class="flex items-center justify-between font-display font-bold text-white">
+                <span>03 · Interior &amp; Material Design Museum</span>
+                <span class="text-peach">78% (14/18)</span>
+              </div>
+              <p class="text-[11px] text-white/75 mt-0.5">
+                Student museum divided into one Modern half &amp; one Classic half.
+              </p>
+              <div class="mt-1.5 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-rose rounded-full" style="width: 78%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white/5 rounded-lg p-2.5 border border-white/10">
+              <div class="flex items-center justify-between font-display font-bold text-white">
+                <span>04 · All-Day Stay &amp; Recreation Spaces</span>
+                <span class="text-sage">72% (13/18)</span>
+              </div>
+              <p class="text-[11px] text-white/75 mt-0.5">
+                Stepped seating bleachers, skylit atrium lounges &amp; outdoor gathering plazas.
+              </p>
+              <div class="mt-1.5 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-sage rounded-full" style="width: 72%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: CAPACITY GROWTH (500 -> 800 -> 1,200) & IFC GFA BREAKDOWN (≈ 10,000 m²) -->
+        <div class="mt-5 pt-4 border-t border-white/15">
+          <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-[0.15em] mb-3">
+            <span class="text-peach font-bold">B · Capacity Growth &amp; GFA</span>
+            <span class="text-white/90 font-bold">≈ 10,000 m²</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 bg-white/5 rounded-lg p-3 border border-white/10">
+            <div class="flex flex-col justify-end items-center">
+              <span class="text-xs font-display font-bold text-sage mb-1">500</span>
+              <div class="w-full bg-sage/85 rounded-t h-9"></div>
+              <span class="text-[10px] font-display uppercase tracking-wider text-white/75 mt-1.5">Initial</span>
+            </div>
+            <div class="flex flex-col justify-end items-center">
+              <span class="text-xs font-display font-bold text-peach mb-1">800</span>
+              <div class="w-full bg-peach/90 rounded-t h-14"></div>
+              <span class="text-[10px] font-display uppercase tracking-wider text-white/75 mt-1.5">Expansion</span>
+            </div>
+            <div class="flex flex-col justify-end items-center">
+              <span class="text-xs font-display font-bold text-white mb-1">1,200</span>
+              <div class="w-full bg-rose rounded-t h-20"></div>
+              <span class="text-[10px] font-display uppercase tracking-wider text-white/75 mt-1.5">Full Build</span>
+            </div>
+          </div>
+
+          <div class="mt-3 bg-white/5 rounded-lg p-3 border border-white/10">
+            <p class="text-[10px] font-display uppercase tracking-[0.15em] text-white/65 mb-2">
+              IFC Slab Projection by Split Level (Footprint ≈ 5,700 m²)
+            </p>
+            <dl class="space-y-1 text-xs">
+              <div class="flex justify-between"><dt class="text-white/80">L1 (±0.00 / +0.20 / +1.20)</dt><dd class="font-display font-bold text-peach">5,060 m²</dd></div>
+              <div class="flex justify-between"><dt class="text-white/80">Level +3.60 m</dt><dd class="font-display font-bold text-white">1,130 m²</dd></div>
+              <div class="flex justify-between"><dt class="text-white/80">Level +4.80 m (B2–3)</dt><dd class="font-display font-bold text-white">1,585 m²</dd></div>
+              <div class="flex justify-between"><dt class="text-white/80">Level +7.20 m</dt><dd class="font-display font-bold text-white">830 m²</dd></div>
+              <div class="flex justify-between"><dt class="text-white/80">Level +8.60 m (B3)</dt><dd class="font-display font-bold text-white">1,010 m²</dd></div>
+              <div class="flex justify-between"><dt class="text-white/80">Level +10.80 m (B1)</dt><dd class="font-display font-bold text-white">430 m²</dd></div>
+            </dl>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== V7 PORTFOLIO APPLICATION ENGINE ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------------
+         1. HEADER CONTRAST & BACKGROUND-FREE PROJECT BRIEF DROPDOWN
+         ------------------------------------------------------------------------- */
+      const siteHeader = document.getElementById("siteHeader");
+      const heroBriefWrapper = document.getElementById("heroBriefWrapper");
+      const briefTriggerBtn = document.getElementById("briefTriggerBtn");
+      const briefDropdownList = document.getElementById("briefDropdownList");
+      const briefArrowIcon = document.getElementById("briefArrowIcon");
+      const boardSectionEl = document.getElementById("board");
+
+      let briefOpen = false;
+      function setBriefOpen(next) {
+        briefOpen = Boolean(next);
+        briefTriggerBtn.setAttribute("aria-expanded", String(briefOpen));
+        briefDropdownList.classList.toggle("is-collapsed", !briefOpen);
+        briefArrowIcon.style.transform = briefOpen ? "rotate(180deg)" : "rotate(0deg)";
+      }
+
+      briefTriggerBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setBriefOpen(!briefOpen);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (briefOpen && !heroBriefWrapper.contains(e.target)) {
+          setBriefOpen(false);
+        }
+      });
+
+      function updateHeaderContrastOnScroll() {
+        if (!boardSectionEl) return;
+        const r = boardSectionEl.getBoundingClientRect();
+        const overLight = r.top <= 56 && r.bottom >= 56;
+        siteHeader.classList.toggle("on-light", overLight);
+        // Hide floating Project Brief while over the white board or interior minimap
+        const overExterior = window.scrollY < window.innerHeight * 0.72;
+        heroBriefWrapper.style.opacity = overExterior ? "1" : "0";
+        heroBriefWrapper.style.pointerEvents = overExterior ? "auto" : "none";
+        if (!overExterior && briefOpen) setBriefOpen(false);
+      }
+      window.addEventListener("scroll", updateHeaderContrastOnScroll, { passive: true });
+
+      /* -------------------------------------------------------------------------
+         2. EXTERIOR RENDERS & 21 INTERACTIVE REGIONS MAPPED TO "DESIGN UNIVERSITY DONE.jpg"
+         ------------------------------------------------------------------------- */
+      const EXTERIOR_RENDERS = [
+        {
+          slug: "ext-02",
+          title: "Stepped Campus Massing & Entrance Facade",
+          desc: "Golden-hour perspective of the stepped campus volumes opening toward the public square with colored glazing and brick wings.",
+          sky: ["#2c3e37", "#6f5b53", "#f7996e"]
+        },
+        {
+          slug: "ext-01",
+          title: "Main Entrance & Colored Glass Hall",
+          desc: "Broad entrance stair at +0.20 m leading directly into the skylit central hall, galleries, and recreation spine.",
+          sky: ["#1f312a", "#38574a", "#a7b9a0"]
+        },
+        {
+          slug: "scene-7",
+          title: "Public Square & Stepped Blocks",
+          desc: "Three split-level blocks stepping down toward the landscaped campus plaza with outdoor seating.",
+          sky: ["#233830", "#466859", "#c7d3c1"]
+        },
+        {
+          slug: "iso",
+          title: "Aerial Campus Axonometric",
+          desc: "Full 88 × 128 m campus footprint showing the +16.20 m arched steel-truss hall roof, +13.70 m skylight, and green courtyards.",
+          sky: ["#1c2d27", "#324d42", "#9eb298"]
+        },
+        {
+          slug: "scene-6",
+          title: "Pedestrian Green Axis",
+          desc: "Landscaped pedestrian spine connecting the Selbe 20-minute city promenade directly to the central hall.",
+          sky: ["#22352e", "#3f5e50", "#b3c3ad"]
+        },
+        {
+          slug: "ext-05-1",
+          title: "Side Courtyard & Studio Entrance",
+          desc: "Glazed side canopy and planted courtyard framing quiet daylight for ground-level fabrication workshops.",
+          sky: ["#253630", "#4b6459", "#c2cec0"]
+        },
+        {
+          slug: "scene-8",
+          title: "Student Outdoor Gathering Plaza",
+          desc: "Sheltered overhang and paved gathering terrace designed for outdoor critiques, exhibitions, and social life.",
+          sky: ["#283833", "#5c5955", "#e2a67f"]
+        }
+      ];
+
+      const BOARD_REGIONS = [
+        { id: "ext-hero", title: "Golden Hour Exterior Perspective", x: 0.0, y: 0.0, w: 25.0, h: 18.3, renderSlug: "ext-02" },
+        { id: "brief", title: "Project Brief & Capacity", x: 0.2, y: 18.4, w: 12.1, h: 11.6, preferBoardCrop: true, isConcept: false },
+        { id: "demand", title: "Demand & Interest", x: 0.2, y: 30.0, w: 12.1, h: 10.2, preferBoardCrop: true, isConcept: false },
+        { id: "concept", title: "Concept", x: 0.2, y: 40.2, w: 12.2, h: 13.3, preferBoardCrop: true, isConcept: true },
+        { id: "location", title: "Location & Site Instruction", x: 0.2, y: 53.5, w: 12.2, h: 20.8, drawingSlug: "03-location" },
+        { id: "exploded-levels", title: "Exploded Diagram", x: 12.3, y: 18.4, w: 12.7, h: 55.9, preferBoardCrop: true },
+        { id: "section-y", title: "Section Y1–Y26 (1:100)", x: 0.3, y: 74.7, w: 34.6, h: 24.7, drawingSlug: "09-section-y" },
+        { id: "site-plan", title: "Site Plan 1:500", x: 25.1, y: 0.4, w: 14.0, h: 29.4, drawingSlug: "01-site-plan" },
+        { id: "site-analyses", title: "Site Analyses (8 Parameters)", x: 39.3, y: 0.4, w: 10.6, h: 29.4, drawingSlug: "02-site-analyses" },
+        { id: "facade-south", title: "Facade South 1:100", x: 25.1, y: 30.1, w: 24.8, h: 21.7, drawingSlug: "11-facade-south" },
+        { id: "hand-sketches", title: "Hand Sketches", x: 25.1, y: 52.2, w: 9.8, h: 22.2, drawingSlug: "16-hand-sketches" },
+        { id: "mid-ext-render", title: "Courtyard & Studio Entrance View", x: 35.1, y: 52.2, w: 9.6, h: 10.4, renderSlug: "ext-05-1" },
+        { id: "mid-hall-render", title: "Central Hall Skylit Spine", x: 44.9, y: 52.2, w: 5.0, h: 10.4, renderSlug: "central-hall-adjusted" },
+        { id: "accessible-roof", title: "Accessible Green Roof 1:20", x: 35.1, y: 62.8, w: 14.8, h: 11.8, drawingSlug: "15-accessible-roof" },
+        { id: "exploded-section", title: "Exploded Section Diagram", x: 35.1, y: 74.8, w: 14.8, h: 24.6, drawingSlug: "13-exploded-section" },
+        { id: "ground-plan", title: "Ground Floor Plan 1:100", x: 50.1, y: 0.4, w: 24.8, h: 99.0, drawingSlug: "06-ground-floor-plan" },
+        { id: "second-plan", title: "2nd Floor Plan 1:200", x: 75.1, y: 0.4, w: 12.2, h: 51.4, drawingSlug: "07-second-floor-plan" },
+        { id: "third-plan", title: "3rd Floor Plan 1:200", x: 87.5, y: 0.4, w: 12.2, h: 51.4, drawingSlug: "08-third-floor-plan" },
+        { id: "facade-east", title: "Facade East 1:200", x: 75.1, y: 52.1, w: 24.6, h: 14.5, drawingSlug: "12-facade-east" },
+        { id: "hall-details", title: "Central Hall: Section & Details 1:20", x: 75.1, y: 66.8, w: 24.6, h: 13.0, drawingSlug: "14-hall-section-details" },
+        { id: "section-x", title: "Section X1–X29 (1:100)", x: 75.1, y: 80.0, w: 24.6, h: 19.4, drawingSlug: "10-section-x" }
+      ];
+
+      const INTERIOR_RENDERS = [
+        {
+          slug: "central-hall-adjusted",
+          title: "Central Hall",
+          levelBadge: "L1 · +0.20 m",
+          floor: 1,
+          desc: "Ø610 round columns, long-span steel roof trusses, and soft daylight filtering through the sloped skylight.",
+          cam: { x: 50, y: 78, angle: -90 }
+        },
+        {
+          slug: "atrium",
+          title: "Multi-Storey Atrium",
+          levelBadge: "L1 · +0.20 m",
+          floor: 1,
+          desc: "Looking up through the central atrium void with illuminated balcony edges and overhead glazed roof.",
+          cam: { x: 50, y: 40, angle: -90 }
+        },
+        {
+          slug: "atrium-2nd",
+          title: "Atrium Upper Gallery",
+          levelBadge: "L2 · +4.80 m",
+          floor: 2,
+          desc: "Second-level gallery promenade with student exhibition walls, timber benches, and open views across the hall.",
+          cam: { x: 58, y: 44, angle: 125 }
+        },
+        {
+          slug: "library",
+          title: "Design Library & Reading Tables",
+          levelBadge: "L2 · +3.60 m",
+          floor: 2,
+          desc: "Double-height timber bookshelves, collaborative reading tables, and warm pendant task lighting.",
+          cam: { x: 31, y: 25, angle: 0 }
+        },
+        {
+          slug: "scene-4",
+          title: "Stepped Seating & Recreation",
+          levelBadge: "L1 · +1.20 m",
+          floor: 1,
+          desc: "Cushioned timber bleachers with lit treads beside a double-height window for casual peer exchange.",
+          cam: { x: 43, y: 46, angle: -50 }
+        },
+        {
+          slug: "studio-adjusted",
+          title: "Design Studio",
+          levelBadge: "L2 · +4.80 m",
+          floor: 2,
+          desc: "Open collaborative studio tables with continuous linear lighting and pin-up walls for friendly competition.",
+          cam: { x: 74, y: 25, angle: 180 }
+        },
+        {
+          slug: "lecture-hall",
+          title: "Tiered Lecture Hall",
+          levelBadge: "L1 · +1.20 m",
+          floor: 1,
+          desc: "Acoustic timber tiered auditorium for 144 seats supporting guest lectures and school-wide project reviews.",
+          cam: { x: 50, y: 12, angle: 90 }
+        },
+        {
+          slug: "seminar",
+          title: "Seminar & Critique Room",
+          levelBadge: "L3 · +8.60 m",
+          floor: 3,
+          desc: "Daylit upper-bar seminar classroom with warm brick feature wall, timber desks, and critique display board.",
+          cam: { x: 74, y: 25, angle: 180 }
+        }
+      ];
+
+      /* Computes accurate room-inward architectural viewing angle based on exact (x, y) pin position on 1F/2F/3F plans */
+      function computeArchitecturalViewingAngle(slug, floor, x, y) {
+        const aimToward = function (tx, ty, fallbackDeg) {
+          const dx = tx - x, dy = ty - y;
+          if (Math.hypot(dx, dy) < 2.2) return fallbackDeg;
+          return Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
+        };
+
+        if (slug === "central-hall-adjusted") {
+          // Central hall spine runs vertically along x ≈ 50 (y: 46..88)
+          return y >= 64 ? aimToward(50, 48, -90) : aimToward(50, 82, 90);
+        }
+        if (slug === "atrium") {
+          // Atrium void centers around (50, 32)
+          return y >= 33 ? aimToward(50, 24, -90) : aimToward(50, 44, 90);
+        }
+        if (slug === "atrium-2nd") {
+          // 2F upper gallery overlooking central atrium & hall void
+          if (x > 53) return y < 52 ? 128 : -128;
+          if (x < 47) return y < 52 ? 52 : -52;
+          return y < 52 ? 90 : -90;
+        }
+        if (slug === "library") {
+          // Library reading tables looking toward hall / across long room axis
+          if (y < 20 && x >= 36 && x <= 64) return aimToward(50, 27, 90);
+          if (x < 46 && y <= 38) return x < 26 ? 0 : 180;
+          if (x > 54 && y <= 38) return x > 74 ? 180 : 0;
+          if (x < 50) return y > 66 ? -75 : 75;
+          return y > 66 ? -105 : 105;
+        }
+        if (slug === "scene-4") {
+          // Stepped seating bleachers facing inward / double-height glazing
+          if (x < 46) return y < 34 ? 25 : -50;
+          if (x > 54) return y < 34 ? 155 : -130;
+          return y < 40 ? 90 : -90;
+        }
+        if (slug === "studio-adjusted" || slug === "seminar") {
+          // Long studio & seminar wings in North-West (x:12..42, y:19..32) or North-East (x:58..88, y:19..32) bars
+          if (y < 20 && x >= 38 && x <= 62) return y < 13 ? 90 : -90;
+          if (x < 46 && y <= 38) return x <= 27 ? 0 : 180;
+          if (x > 54 && y <= 38) return x >= 73 ? 180 : 0;
+          return y > 62 ? -90 : 90;
+        }
+        if (slug === "lecture-hall") {
+          // Tiered auditorium facing stage / room center
+          if (y < 21 && x >= 37 && x <= 63) return y < 13 ? 90 : -90;
+          if (x < 44 && y <= 33) return aimToward(25, 25, 180);
+          if (x > 56 && y <= 33) return aimToward(75, 25, 0);
+          if (x < 46 && y <= 50) return aimToward(34, 41, -90);
+          if (x > 54 && y <= 50) return aimToward(66, 41, -90);
+          return x < 50 ? aimToward(30, 70, -90) : aimToward(70, 70, -90);
+        }
+        return -90;
+      }
+
+      // Preserve user's exact saved (x, y) pin positions from v7 WITHOUT overwriting them, while fixing viewing angles!
+      try {
+        const savedPinsV7 = JSON.parse(localStorage.getItem("du_custom_pins_v7") || "null");
+        const savedAnglesV8 = JSON.parse(localStorage.getItem("du_custom_angles_v8") || "null");
+        INTERIOR_RENDERS.forEach(function (r) {
+          if (savedPinsV7 && savedPinsV7[r.slug]) {
+            if (typeof savedPinsV7[r.slug].x === "number") r.cam.x = savedPinsV7[r.slug].x;
+            if (typeof savedPinsV7[r.slug].y === "number") r.cam.y = savedPinsV7[r.slug].y;
+          }
+          if (savedAnglesV8 && typeof savedAnglesV8[r.slug] === "number") {
+            r.cam.angle = savedAnglesV8[r.slug];
+          } else {
+            r.cam.angle = computeArchitecturalViewingAngle(r.slug, r.floor, r.cam.x, r.cam.y);
+          }
+        });
+      } catch (e) {}
+
+      const DRAWINGS_LIST = [
+        { slug: "00-project-brief", title: "Project Brief & Capacity Growth" },
+        { slug: "00-demand-interest", title: "Demand & Interest · Student Survey (n = 18)" },
+        { slug: "01-site-plan", title: "Site Plan 1:500" },
+        { slug: "02-site-analyses", title: "Site Analyses" },
+        { slug: "03-location", title: "Location Scheme 1:25000" },
+        { slug: "capacity-growth", title: "Student Capacity: 500 → 800 → 1,200" },
+        { slug: "04-concept-diagrams", title: "Concept Diagrams" },
+        { slug: "05-exploded-levels", title: "Exploded Floor Levels" },
+        { slug: "06-ground-floor-plan", title: "Ground Floor Plan 1:100" },
+        { slug: "07-second-floor-plan", title: "2nd Floor Plan 1:200" },
+        { slug: "08-third-floor-plan", title: "3rd Floor Plan 1:200" },
+        { slug: "10-section-x", title: "Section X1–X29 1:100" },
+        { slug: "09-section-y", title: "Section Y1–Y26 1:100" },
+        { slug: "11-facade-south", title: "Facade South 1:100" },
+        { slug: "12-facade-east", title: "Facade East 1:200" },
+        { slug: "13-exploded-section", title: "Exploded Section Diagram" },
+        { slug: "14-hall-section-details", title: "Central Hall: Section & Details 1:20" },
+        { slug: "15-accessible-roof", title: "Accessible Roof: Section 1:20" },
+        { slug: "16-hand-sketches", title: "Hand Sketches" }
+      ];
+
+      /* -------------------------------------------------------------------------
+         3. ASSET STORES & TRANSPARENT HIGH-CONTRAST PNG FLOOR PLAN GENERATOR
+         ------------------------------------------------------------------------- */
+      const intactBoardImg = document.getElementById("intactBoardImg");
+      const boardStatusNote = document.getElementById("boardStatusNote");
+      const aerialIntroOverlay = document.getElementById("aerialIntroOverlay");
+      const aerialIntroImg = document.getElementById("aerialIntroImg");
+      let isRealBoardLoaded = false;
+      let isDedicatedAerialLoaded = false;
+      let isIntroActive = true;
+
+      const renderStore = {};
+      const drawingStore = {};
+      const floorPlanPngStore = {};
+      const floorPlanAspect = { 1: 0.84, 2: 0.84, 3: 0.84 };
+      const floorPlanBestRes = { 1: 0, 2: 0, 3: 0 };
+
+      /* Bird's-Eye Selbe Sub-Center & Campus Masterplan Fallback Illustration (before user loads their bird's-eye render) */
+      function makeAerialBirdseyeFallbackDataUrl() {
+        const W = 1920, H = 1080;
+        const cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext("2d");
+
+        // Atmospheric Selbe Sub-Center dusk/golden-hour horizon gradient
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#1d3029");
+        bg.addColorStop(0.45, "#2b463c");
+        bg.addColorStop(0.82, "#4b6254");
+        bg.addColorStop(1, "#7c6855");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Selbe River green ecological corridor curving across upper-left to lower-right
+        ctx.save();
+        ctx.strokeStyle = "rgba(126, 168, 190, 0.36)";
+        ctx.lineWidth = 54;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-80, 250);
+        ctx.bezierCurveTo(460, 180, 1220, 220, 2020, 440);
+        ctx.stroke();
+
+        // Urban sub-center avenue grid & green campus parklands
+        ctx.strokeStyle = "rgba(217, 221, 211, 0.16)";
+        ctx.lineWidth = 2;
+        for (let i = -4; i <= 14; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * 170, 160);
+          ctx.lineTo(i * 210 - 280, H);
+          ctx.stroke();
+        }
+        for (let j = 1; j <= 7; j++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 180 + j * 125);
+          ctx.lineTo(W, 240 + j * 115);
+          ctx.stroke();
+        }
+
+        // Landscaped campus green lawn & pedestrian plazas
+        ctx.fillStyle = "rgba(167, 185, 160, 0.24)";
+        ctx.beginPath();
+        ctx.moveTo(470, 340);
+        ctx.lineTo(1450, 320);
+        ctx.lineTo(1590, 860);
+        ctx.lineTo(350, 880);
+        ctx.closePath();
+        ctx.fill();
+
+        // Surrounding shared multi-university campus buildings (bird's-eye massing)
+        ctx.fillStyle = "rgba(217, 221, 211, 0.28)";
+        [[250, 430, 170, 110], [1510, 420, 190, 125], [290, 640, 150, 150], [1500, 640, 175, 140]].forEach(b => {
+          ctx.fillRect(b[0], b[1], b[2], b[3]);
+        });
+
+        // Central Design University Cross/Stepped Campus Massing from Bird's-Eye Altitude
+        // Long golden-hour shadows
+        ctx.fillStyle = "rgba(14, 19, 17, 0.38)";
+        ctx.fillRect(640, 430, 690, 115);
+        ctx.fillRect(770, 540, 430, 260);
+
+        // North Studio Bar (B3) + Green Accessible Roofs
+        ctx.fillStyle = "#b9c2b4";
+        ctx.fillRect(615, 405, 690, 105);
+        ctx.fillStyle = "#6e8b74";
+        ctx.fillRect(635, 420, 210, 74);
+        ctx.fillRect(1075, 420, 210, 74);
+
+        // South & Flank Brick/Stone Teaching Wings (B1 / B2)
+        ctx.fillStyle = "#965d58";
+        ctx.fillRect(685, 520, 175, 245);
+        ctx.fillRect(1060, 520, 175, 245);
+
+        // Central Skylit Steel-Truss Hall Roof (+16.20 m & +13.70 m sloped glazing glowing warmly from within)
+        const skylightGrad = ctx.createLinearGradient(860, 480, 1060, 740);
+        skylightGrad.addColorStop(0, "#f7c58e");
+        skylightGrad.addColorStop(0.5, "#f7996e");
+        skylightGrad.addColorStop(1, "#d97854");
+        ctx.fillStyle = skylightGrad;
+        ctx.fillRect(860, 490, 200, 245);
+
+        // Structural steel roof truss ribs across skylight
+        ctx.strokeStyle = "#303a35";
+        ctx.lineWidth = 3;
+        for (let ty = 505; ty <= 725; ty += 24) {
+          ctx.beginPath();
+          ctx.moveTo(860, ty);
+          ctx.lineTo(1060, ty);
+          ctx.stroke();
+        }
+
+        // Warm golden-hour sun flare from top-right
+        const sun = ctx.createRadialGradient(1620, 130, 20, 1620, 130, 780);
+        sun.addColorStop(0, "rgba(255, 218, 168, 0.52)");
+        sun.addColorStop(0.42, "rgba(247, 153, 110, 0.18)");
+        sun.addColorStop(1, "rgba(247, 153, 110, 0)");
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.restore();
+        return cv.toDataURL("image/jpeg", 0.9);
+      }
+
+      function setAerialIntroImage(url, isDedicated) {
+        if (!url) return;
+        if (isDedicated) isDedicatedAerialLoaded = true;
+        aerialIntroImg.src = url;
+      }
+
+      /* Generates crisp transparent high-contrast architectural floor plan fallback PNGs for 1F / 2F / 3F */
+      function makeTransparentPlanFallbackPng(floor) {
+        const W = 504, H = 600; // 0.84 : 1 aspect ratio matching floorPlanAspect
+        const cv = document.createElement("canvas");
+        cv.width = W;
+        cv.height = H;
+        const ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 4;
+        ctx.lineJoin = "miter";
+
+        // North auditorium / upper block
+        if (floor <= 2) {
+          ctx.strokeRect(174, 34, 156, 76);
+        }
+        // Long horizontal studio bar (B3 / North wings)
+        ctx.strokeRect(56, 110, 392, 72);
+        // Central atrium & flank galleries
+        ctx.strokeRect(132, 182, 240, 110);
+
+        if (floor === 1) {
+          // South courtyard & stepped teaching wings (B1)
+          ctx.strokeRect(86, 292, 114, 246);
+          ctx.strokeRect(304, 292, 114, 246);
+          ctx.strokeRect(200, 292, 104, 198);
+        } else if (floor === 2) {
+          ctx.strokeRect(148, 292, 208, 224);
+        } else {
+          ctx.strokeRect(166, 292, 172, 184);
+        }
+
+        // Interior partition grid lines
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+        for (let x = 88; x <= 416; x += 46) {
+          ctx.beginPath(); ctx.moveTo(x, 110); ctx.lineTo(x, 182); ctx.stroke();
+        }
+        // Central circulation spine
+        ctx.strokeStyle = "rgba(247, 153, 110, 0.85)";
+        ctx.setLineDash([7, 6]);
+        ctx.beginPath(); ctx.moveTo(W / 2, 34); ctx.lineTo(W / 2, 548); ctx.stroke();
+        ctx.setLineDash([]);
+
+        return cv.toDataURL("image/png");
+      }
+
+      /* Converts real floor plan WebP/PNG into a pure background-free high-contrast white-line transparent PNG */
+      function processAndStoreRealFloorPlan(floor, url, res) {
+        if (res < floorPlanBestRes[floor]) return;
+        floorPlanBestRes[floor] = res;
+
+        const im = new Image();
+        im.crossOrigin = "anonymous";
+        im.onload = function () {
+          try {
+            // Crop out bottom room schedule legend (~bottom 18% of tall floor plan sheets) so pins align 1:1 with building walls
+            const srcW = im.naturalWidth || 800;
+            const srcH = im.naturalHeight || 1180;
+            const cropTop = Math.round(srcH * 0.03);
+            const cropH = (srcH / srcW > 1.28) ? Math.round(srcH * 0.77) : Math.round(srcH * 0.94);
+
+            const targetW = 680;
+            const targetH = Math.max(320, Math.round((cropH / srcW) * targetW));
+            const cv = document.createElement("canvas");
+            cv.width = targetW;
+            cv.height = targetH;
+            const ctx = cv.getContext("2d");
+            ctx.drawImage(im, 0, cropTop, srcW, cropH, 0, 0, targetW, targetH);
+
+            const imgData = ctx.getImageData(0, 0, targetW, targetH);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+              if (a < 16) { d[i + 3] = 0; continue; }
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              const sat = Math.max(r, g, b) - Math.min(r, g, b);
+              // Strip white/cream paper background completely
+              if (lum > 234 && sat < 26) {
+                d[i + 3] = 0;
+              } else {
+                const darkness = Math.min(1, Math.max(0, (238 - lum) / 145));
+                const alpha = Math.round(Math.pow(darkness, 0.65) * 255);
+                // Keep subtle warm red/peach section axis lines while turning black CAD walls bright crisp white
+                if (r - g > 45 && r > 130) {
+                  d[i] = 247; d[i + 1] = 153; d[i + 2] = 110;
+                  d[i + 3] = Math.max(150, alpha);
+                } else {
+                  d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+                  d[i + 3] = alpha;
+                }
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            floorPlanPngStore[floor] = cv.toDataURL("image/png");
+            floorPlanAspect[floor] = +(targetW / targetH).toFixed(3);
+            if (activeFloor === floor) renderMinimap();
+          } catch (err) {
+            floorPlanPngStore[floor] = url;
+            if (activeFloor === floor) renderMinimap();
+          }
+        };
+        im.src = url;
+      }
+
+      /* Crisp 2400px Vector-on-Canvas Architectural Sheets (Including dedicated Project Brief & Demand/Interest Board Plates) */
+      function makeHighResDrawingSheetFallback(slug, title) {
+        const W = 2400, H = 1520;
+        const cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext("2d");
+
+        const wrapParagraph = function (text, x, y, maxWidth, lineHeight) {
+          const words = text.split(" ");
+          let line = "", cy = y;
+          for (let n = 0; n < words.length; n++) {
+            const test = line + words[n] + " ";
+            if (ctx.measureText(test).width > maxWidth && n > 0) {
+              ctx.fillText(line.trim(), x, cy);
+              line = words[n] + " ";
+              cy += lineHeight;
+            } else {
+              line = test;
+            }
+          }
+          if (line.trim()) ctx.fillText(line.trim(), x, cy);
+          return cy + lineHeight;
+        };
+
+        ctx.fillStyle = "#f7f7f2";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#303a35";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(44, 44, W - 88, H - 88);
+
+        /* DEDICATED ULTRA-HD PLATE 1: PROJECT BRIEF & CAPACITY GROWTH (Matches top-left of board_preview.jpg) */
+        if (slug === "00-project-brief") {
+          ctx.fillStyle = "#1d2420";
+          ctx.font = "700 84px 'URW Gothic', sans-serif";
+          ctx.fillText("DESIGN UNIVERSITY", 110, 178);
+
+          ctx.fillStyle = "#234c3d";
+          ctx.font = "700 38px 'URW Gothic', sans-serif";
+          ctx.fillText("PROJECT BRIEF", 110, 255);
+          ctx.fillStyle = "#f7996e";
+          ctx.fillRect(110, 274, 340, 6);
+
+          ctx.fillStyle = "#303a35";
+          ctx.font = "400 30px 'URW Gothic', sans-serif";
+          const briefCopy = "A Design University is designed on a redevelopment parcel in the Selbe Sub-Center of Ulaanbaatar, forming part of an integrated multi-university campus within a 20-minute walkable city framework. The building opens for 500 students initially, expands to 800 students, and reaches 1,200 students at full capacity across ≈ 10,000 m² GFA.";
+          let nextY = wrapParagraph(briefCopy, 110, 344, 1020, 48);
+
+          const briefCopy2 = "Studios, workshops, a design library, a double-sided Classic & Modern interior and material design museum, student galleries, critique pin-up zones, and recreation spaces gather around a skylit steel-truss central hall (+16.20 m peak). Soft boundaries between students, faculty, and peers foster learning from one another through friendly competition in a comfortable school students want to stay in all day.";
+          nextY = wrapParagraph(briefCopy2, 110, nextY + 26, 1020, 48);
+
+          // Key Figures Grid (Bottom-Left)
+          const stats = [
+            ["LOCATION", "Selbe Sub-Center, Ulaanbaatar"],
+            ["CAPACITY PHASES", "500 → 800 → 1,200 Students"],
+            ["GROSS FLOOR AREA", "≈ 10,000 m² (Footprint ≈ 5,700 m²)"],
+            ["STRUCTURAL PEAK", "+16.20 m Truss Roof / +13.70 m Skylight"]
+          ];
+          stats.forEach(function (st, idx) {
+            const bx = 110 + (idx % 2) * 520;
+            const by = 990 + Math.floor(idx / 2) * 195;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(bx, by, 490, 165);
+            ctx.strokeStyle = "#d9ddd3";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(bx, by, 490, 165);
+            ctx.fillStyle = ["#234c3d", "#f7996e", "#904e55", "#a7b9a0"][idx];
+            ctx.fillRect(bx, by, 490, 8);
+            ctx.fillStyle = "#904e55";
+            ctx.font = "700 20px 'URW Gothic', sans-serif";
+            ctx.fillText(st[0], bx + 28, by + 54);
+            ctx.fillStyle = "#1d2420";
+            ctx.font = "700 26px 'URW Gothic', sans-serif";
+            ctx.fillText(st[1], bx + 28, by + 108);
+          });
+
+          // Right Column Top: CAPACITY GROWTH - STUDENTS Bar Chart
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(1230, 195, 1050, 580);
+          ctx.strokeStyle = "#d9ddd3";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(1230, 195, 1050, 580);
+
+          ctx.fillStyle = "#234c3d";
+          ctx.font = "700 30px 'URW Gothic', sans-serif";
+          ctx.fillText("CAPACITY GROWTH — STUDENTS", 1285, 262);
+
+          const bars = [
+            { label: "INITIAL PHASE", val: "500", h: 150, col: "#a7b9a0" },
+            { label: "EXPANSION", val: "800", h: 245, col: "#f7996e" },
+            { label: "FULL CAPACITY", val: "1,200", h: 360, col: "#904e55" }
+          ];
+          bars.forEach(function (b, i) {
+            const x0 = 1340 + i * 310;
+            const baseLine = 685;
+            ctx.fillStyle = b.col;
+            ctx.fillRect(x0, baseLine - b.h, 210, b.h);
+            ctx.fillStyle = "#1d2420";
+            ctx.font = "700 42px 'URW Gothic', sans-serif";
+            ctx.fillText(b.val, x0 + 48, baseLine - b.h - 22);
+            ctx.fillStyle = "#303a35";
+            ctx.font = "700 20px 'URW Gothic', sans-serif";
+            ctx.fillText(b.label, x0 + 18, baseLine + 42);
+          });
+
+          // Right Column Bottom: DESIGN AIMS Diagram
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(1230, 815, 1050, 540);
+          ctx.strokeStyle = "#d9ddd3";
+          ctx.strokeRect(1230, 815, 1050, 540);
+
+          ctx.fillStyle = "#234c3d";
+          ctx.font = "700 30px 'URW Gothic', sans-serif";
+          ctx.fillText("DESIGN AIMS & SPATIAL LINKAGE", 1285, 882);
+
+          const aims = [
+            ["01 · Entrance → Gallery → Recreation", "Direct public-to-studio flow from the +0.20 m entrance stair"],
+            ["02 · Soft Boundaries & Peer Critique", "Open studio pin-ups paired with faculty & central hall"],
+            ["03 · Dual Material Design Museum", "One Classic half + one Modern half for hands-on study"],
+            ["04 · Split-Level Skylit Campus Core", "Three connected blocks around a daylit steel-truss hall"]
+          ];
+          aims.forEach(function (a, i) {
+            const ay = 945 + i * 102;
+            ctx.fillStyle = ["#f7996e", "#234c3d", "#904e55", "#a7b9a0"][i];
+            ctx.beginPath(); ctx.arc(1310, ay + 14, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#1d2420";
+            ctx.font = "700 25px 'URW Gothic', sans-serif";
+            ctx.fillText(a[0], 1345, ay + 12);
+            ctx.fillStyle = "#526058";
+            ctx.font = "400 22px 'URW Gothic', sans-serif";
+            ctx.fillText(a[1], 1345, ay + 46);
+          });
+
+          return cv.toDataURL("image/jpeg", 0.94);
+        }
+
+        /* DEDICATED ULTRA-HD PLATE 2: DEMAND AND INTEREST + STUDENT SURVEY (n = 18) */
+        if (slug === "00-demand-interest") {
+          ctx.fillStyle = "#234c3d";
+          ctx.font = "700 56px 'URW Gothic', sans-serif";
+          ctx.fillText("DEMAND AND INTEREST", 110, 155);
+          ctx.fillStyle = "#904e55";
+          ctx.font = "700 24px 'URW Gothic', sans-serif";
+          ctx.fillText("PHASED CAPACITY MODEL (500 → 800 → 1,200) & DESIGN SCHOOL STUDENT SURVEY (n = 18)", 110, 202);
+          ctx.fillStyle = "#f7996e";
+          ctx.fillRect(110, 224, 520, 6);
+
+          // Left Column: Programmatic Demand Narrative + 3 Steps
+          ctx.fillStyle = "#303a35";
+          ctx.font = "400 28px 'URW Gothic', sans-serif";
+          const demText = "Demand for the Design University was tested in three growth steps to serve core design disciplines — architecture, interior, industrial, graphic, multimedia, and fashion design. Starting with an opening cohort of 500 students, spatial modules and split-level studio bars scale seamlessly to 800 students within ten years and 1,200 students at full campus build-out.";
+          wrapParagraph(demText, 110, 295, 960, 44);
+
+          const steps = [
+            { num: "500", tag: "STEP 1 · INITIAL COHORT", desc: "Core studios, central hall, library, and main exhibition gallery active from day one.", col: "#a7b9a0" },
+            { num: "800", tag: "STEP 2 · TEN-YEAR EXPANSION", desc: "Expanded multi-disciplinary workshops, double-sided material museum, and tiered review rooms.", col: "#f7996e" },
+            { num: "1,200", tag: "STEP 3 · FULL CAMPUS CAPACITY", desc: "Full three-block split-level operation across ≈ 10,000 m² GFA with shared campus amenities.", col: "#904e55" }
+          ];
+          steps.forEach(function (s, idx) {
+            const sy = 580 + idx * 270;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(110, sy, 960, 235);
+            ctx.strokeStyle = "#d9ddd3";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(110, sy, 960, 235);
+            ctx.fillStyle = s.col;
+            ctx.fillRect(110, sy, 16, 235);
+
+            ctx.fillStyle = "#1d2420";
+            ctx.font = "700 58px 'URW Gothic', sans-serif";
+            ctx.fillText(s.num, 156, sy + 135);
+
+            ctx.fillStyle = "#904e55";
+            ctx.font = "700 22px 'URW Gothic', sans-serif";
+            ctx.fillText(s.tag, 355, sy + 72);
+
+            ctx.fillStyle = "#303a35";
+            ctx.font = "400 24px 'URW Gothic', sans-serif";
+            wrapParagraph(s.desc, 355, sy + 116, 680, 36);
+          });
+
+          // Right Column: STUDENT SURVEY — 18 STUDENTS Horizontal Bar Chart
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(1140, 265, 1140, 1120);
+          ctx.strokeStyle = "#d9ddd3";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(1140, 265, 1140, 1120);
+
+          ctx.fillStyle = "#234c3d";
+          ctx.font = "700 34px 'URW Gothic', sans-serif";
+          ctx.fillText("STUDENT SURVEY — n = 18 DESIGN STUDENTS", 1195, 338);
+          ctx.fillStyle = "#526058";
+          ctx.font = "400 23px 'URW Gothic', sans-serif";
+          ctx.fillText("Empirical student priorities translated directly into architectural spaces:", 1195, 382);
+
+          const surveyRows = [
+            { label: "Open Studio & Exhibition Gallery Link", pct: 89, count: "16 / 18", note: "Main entrance (+0.20 m) opens directly to galleries & studios", col: "#f7996e" },
+            { label: "Soft Boundaries & Open Peer Critique", pct: 83, count: "15 / 18", note: "Pin-up critique zones connect faculty, studios & central hall", col: "#234c3d" },
+            { label: "Personal Storage, Lockers & Model Space", pct: 78, count: "14 / 18", note: "Dedicated student locker walls & fabrication storage", col: "#904e55" },
+            { label: "Interior & Material Design Sample Museum", pct: 78, count: "14 / 18", note: "Split 50% Classic / 50% Modern tactile material archive", col: "#f7996e" },
+            { label: "Comfortable All-Day Stay & Quiet/Group Zones", pct: 72, count: "13 / 18", note: "Stepped timber bleachers, skylit lounges & outdoor courtyards", col: "#a7b9a0" }
+          ];
+          surveyRows.forEach(function (r, idx) {
+            const ry = 455 + idx * 182;
+            ctx.fillStyle = "#1d2420";
+            ctx.font = "700 26px 'URW Gothic', sans-serif";
+            ctx.fillText(r.label, 1195, ry);
+
+            ctx.fillStyle = "#904e55";
+            ctx.font = "700 26px 'URW Gothic', sans-serif";
+            ctx.fillText(`${r.pct}% (${r.count})`, 2045, ry);
+
+            ctx.fillStyle = "#ebeee6";
+            ctx.fillRect(1195, ry + 20, 1020, 26);
+            ctx.fillStyle = r.col;
+            ctx.fillRect(1195, ry + 20, Math.round(10.2 * r.pct), 26);
+
+            ctx.fillStyle = "#526058";
+            ctx.font = "400 22px 'URW Gothic', sans-serif";
+            ctx.fillText("→ " + r.note, 1195, ry + 80);
+          });
+
+          return cv.toDataURL("image/jpeg", 0.94);
+        }
+
+        // Technical Sheet Border & Title Block for standard CAD sheets
+        ctx.fillStyle = "#234c3d";
+        ctx.font = "700 42px 'URW Gothic', sans-serif";
+        ctx.fillText(title.toUpperCase(), 92, 124);
+
+        ctx.fillStyle = "#904e55";
+        ctx.font = "600 20px 'URW Gothic', sans-serif";
+        ctx.fillText(`DESIGN UNIVERSITY · HIGH-RESOLUTION SHEET (${slug.toUpperCase()}) · LOAD "WEBSITE" FOLDER FOR ACTUAL 2400px/3200px WEBP`, 92, 164);
+
+        // Crisp architectural grid & drawing geometry
+        ctx.strokeStyle = "rgba(48, 58, 53, 0.16)";
+        ctx.lineWidth = 1;
+        for (let gx = 160; gx <= W - 160; gx += 120) {
+          ctx.beginPath(); ctx.moveTo(gx, 210); ctx.lineTo(gx, H - 140); ctx.stroke();
+        }
+        for (let gy = 220; gy <= H - 140; gy += 120) {
+          ctx.beginPath(); ctx.moveTo(120, gy); ctx.lineTo(W - 120, gy); ctx.stroke();
+        }
+
+        ctx.strokeStyle = "#1d2420";
+        ctx.lineWidth = 4;
+        if (/plan/i.test(slug)) {
+          ctx.strokeRect(860, 240, 480, 170);
+          ctx.strokeRect(420, 410, 1360, 190);
+          ctx.strokeRect(720, 600, 760, 240);
+          ctx.strokeRect(520, 840, 360, 430);
+          ctx.strokeRect(1320, 840, 360, 430);
+          ctx.strokeRect(880, 840, 440, 360);
+        } else if (/section|facade|roof|hall/i.test(slug)) {
+          ctx.beginPath(); ctx.moveTo(140, 1140); ctx.lineTo(W - 140, 1140); ctx.stroke();
+          ctx.strokeRect(260, 620, 480, 520);
+          ctx.strokeRect(1460, 650, 480, 490);
+          ctx.beginPath();
+          ctx.moveTo(740, 520);
+          ctx.quadraticCurveTo(1100, 360, 1460, 520);
+          ctx.lineTo(1460, 1140);
+          ctx.lineTo(740, 1140);
+          ctx.closePath();
+          ctx.stroke();
+          const cols = ["#f7996e", "#a7b9a0", "#904e55", "#7ea8be"];
+          for (let c = 0; c < 10; c++) {
+            ctx.fillStyle = cols[c % cols.length];
+            ctx.fillRect(830 + c * 54, 590, 46, 260);
+          }
+        } else {
+          for (let i = 0; i < 4; i++) {
+            const x0 = 180 + i * 470;
+            ctx.strokeRect(x0, 360, 410, 640);
+            ctx.fillStyle = ["#a7b9a0", "#f7996e", "#904e55", "#234c3d"][i];
+            ctx.fillRect(x0 + 40, 430, 330, 220);
+          }
+        }
+
+        return cv.toDataURL("image/jpeg", 0.92);
+      }
+
+      /* Strictly parses `atrium-2nd-2400.webp` -> { baseSlug: "atrium-2nd", res: 2400 } without colliding with `atrium` */
+      function parseFilenameSlugAndRes(cleanName) {
+        const noExt = cleanName.replace(/\.[a-z0-9]+$/i, "");
+        const m = noExt.match(/^(.+?)-(3200|2400|1600|1200|800)$/i);
+        if (m) {
+          return { baseSlug: m[1].toLowerCase(), res: parseInt(m[2], 10) };
+        }
+        return { baseSlug: noExt.toLowerCase(), res: 1800 };
+      }
+
+      function registerRealRenderUrl(slug, url, res) {
+        if (!renderStore[slug]) {
+          renderStore[slug] = { stage: url, max: url, bestRes: res, isReal: true };
+          return;
+        }
+        const slot = renderStore[slug];
+        if (!slot.isReal || res >= slot.bestRes) {
+          slot.max = url;
+          slot.stage = url;
+          slot.bestRes = res;
+          slot.isReal = true;
+        } else if (res >= 1200 && !slot.stage) {
+          slot.stage = url;
+        }
+      }
+
+      function registerRealDrawingUrl(slug, url, res) {
+        const prev = drawingStore[slug];
+        if (!prev || !prev.isReal || res >= prev.bestRes) {
+          drawingStore[slug] = { url, bestRes: res, isReal: true };
+        }
+        if (slug === "06-ground-floor-plan") processAndStoreRealFloorPlan(1, url, res);
+        else if (slug === "07-second-floor-plan") processAndStoreRealFloorPlan(2, url, res);
+        else if (slug === "08-third-floor-plan") processAndStoreRealFloorPlan(3, url, res);
+      }
+
+      /* Bespoke Canvas Render Preview (zero broken images before user loads local WEBSITE folder) */
+      function makeRenderFallbackDataUrl(shot, idx, group) {
+        const cv = document.createElement("canvas");
+        cv.width = 1600;
+        cv.height = 960;
+        const ctx = cv.getContext("2d");
+
+        const colors = shot.sky || ["#20312b", "#395549", "#a7b9a0"];
+        const g = ctx.createLinearGradient(0, 0, 0, 960);
+        g.addColorStop(0, colors[0]);
+        g.addColorStop(0.58, colors[1]);
+        g.addColorStop(1, colors[2]);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1600, 960);
+
+        if (group === "ext") {
+          // Ground plaza
+          ctx.fillStyle = "#2b3530";
+          ctx.fillRect(0, 650, 1600, 310);
+
+          // Perspective paving lines
+          ctx.strokeStyle = "rgba(217, 221, 211, 0.22)";
+          ctx.lineWidth = 1.5;
+          for (let i = -6; i <= 6; i++) {
+            ctx.beginPath();
+            ctx.moveTo(800 + i * 45, 650);
+            ctx.lineTo(800 + i * 240, 960);
+            ctx.stroke();
+          }
+
+          // Brick & concrete stepped campus wings
+          ctx.fillStyle = "#8a5652";
+          ctx.fillRect(190, 390, 360, 260);
+          ctx.fillRect(1050, 410, 360, 240);
+
+          ctx.fillStyle = "#d9ddd3";
+          ctx.fillRect(240, 340, 280, 55);
+          ctx.fillRect(1080, 355, 270, 58);
+
+          // Central arched truss hall + colored glass entrance grid (matching South Facade on board_preview.jpg)
+          ctx.fillStyle = "#303a35";
+          ctx.beginPath();
+          ctx.moveTo(520, 315);
+          ctx.quadraticCurveTo(800, 225, 1080, 315);
+          ctx.lineTo(1060, 650);
+          ctx.lineTo(540, 650);
+          ctx.closePath();
+          ctx.fill();
+
+          const palette = ["#f7996e", "#a7b9a0", "#904e55", "#e8c48e", "#7ea8be", "#d88373"];
+          const cols = 10, rows = 5, gx0 = 590, gy0 = 350, gw = 42, gh = 38;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              ctx.fillStyle = palette[(r * 3 + c + idx) % palette.length];
+              ctx.globalAlpha = 0.85;
+              ctx.fillRect(gx0 + c * gw, gy0 + r * gh, gw - 3, gh - 3);
+            }
+          }
+          ctx.globalAlpha = 1;
+
+          // Broad entrance stair
+          ctx.fillStyle = "#c8cdc2";
+          for (let s = 0; s < 6; s++) {
+            ctx.fillRect(575 - s * 14, 560 + s * 15, 450 + s * 28, 12);
+          }
+        } else {
+          // Interior architectural perspective with skylight trusses & Ø610 columns
+          const ig = ctx.createLinearGradient(0, 0, 0, 960);
+          ig.addColorStop(0, "#3b4c44");
+          ig.addColorStop(0.45, "#28352f");
+          ig.addColorStop(1, "#1c2420");
+          ctx.fillStyle = ig;
+          ctx.fillRect(0, 0, 1600, 960);
+
+          // Skylight beams
+          ctx.fillStyle = "rgba(247, 232, 208, 0.18)";
+          ctx.beginPath();
+          ctx.moveTo(420, 0); ctx.lineTo(1180, 0);
+          ctx.lineTo(1420, 960); ctx.lineTo(180, 960);
+          ctx.closePath();
+          ctx.fill();
+
+          // Roof trusses
+          ctx.strokeStyle = "rgba(247, 247, 242, 0.38)";
+          ctx.lineWidth = 3;
+          for (let ty = 80; ty <= 300; ty += 55) {
+            ctx.beginPath();
+            ctx.moveTo(260, ty);
+            ctx.quadraticCurveTo(800, ty - 48, 1340, ty);
+            ctx.stroke();
+          }
+
+          // Round Ø610 columns
+          ctx.fillStyle = "#d9ddd3";
+          [260, 470, 1130, 1340].forEach(cx => {
+            ctx.fillRect(cx - 18, 170, 36, 610);
+          });
+
+          // Warm timber floor / gallery runner
+          ctx.fillStyle = "rgba(247, 153, 110, 0.24)";
+          ctx.beginPath();
+          ctx.moveTo(620, 620); ctx.lineTo(980, 620);
+          ctx.lineTo(1260, 960); ctx.lineTo(340, 960);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Subtle watermark label indicating preview canvas mode
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.font = "600 20px 'URW Gothic', sans-serif";
+        ctx.fillText(`ARCHITECTURAL PREVIEW · ${shot.slug.toUpperCase()} (Click "1. Load WEBSITE Folder" for D5 Render)`, 54, 52);
+
+        return cv.toDataURL("image/jpeg", 0.88);
+      }
+
+      /* Synthesizes an intact 2.25:1 Presentation Board matching board_preview.jpg layout */
+      let boardRefreshTimer = null;
+      function buildCompositeBoardCanvas() {
+        if (isRealBoardLoaded) return;
+        const W = 2700, H = 1200; // Exact 2.25 : 1 ratio of board_preview.jpg
+        const cv = document.createElement("canvas");
+        cv.width = W;
+        cv.height = H;
+        const ctx = cv.getContext("2d");
+
+        // Warm presentation board paper sheet
+        ctx.fillStyle = "#f7f7f2";
+        ctx.fillRect(0, 0, W, H);
+
+        // Top-left peach hero block from board_preview.jpg
+        ctx.fillStyle = "#f4b97a";
+        ctx.fillRect(0, 0, W * 0.248, H * 0.184);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 26px 'URW Gothic', sans-serif";
+        ctx.fillText("2 exterior renders", 56, 98);
+
+        // Title block "DESIGN UNIVERSITY"
+        ctx.fillStyle = "#1d2420";
+        ctx.font = "700 44px 'URW Gothic', sans-serif";
+        ctx.fillText("DESIGN UNIVERSITY", 18, 248);
+
+        // Center peach callout from board_preview.jpg
+        ctx.fillStyle = "#f4b97a";
+        ctx.fillRect(W * 0.354, H * 0.525, W * 0.142, H * 0.09);
+
+        // Draw crisp technical frames + schematic linework for all 18 regions on the board
+        BOARD_REGIONS.forEach(function (reg, idx) {
+          const rx = (reg.x / 100) * W;
+          const ry = (reg.y / 100) * H;
+          const rw = (reg.w / 100) * W;
+          const rh = (reg.h / 100) * H;
+
+          ctx.save();
+          ctx.strokeStyle = "rgba(48, 58, 53, 0.24)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(rx + 4, ry + 4, rw - 8, rh - 8);
+
+          // Region header matching board typography
+          if (idx > 0) {
+            ctx.fillStyle = "#234c3d";
+            ctx.font = "700 17px 'URW Gothic', sans-serif";
+            ctx.fillText(reg.title.toUpperCase(), rx + 14, ry + 26);
+          }
+
+          // Schematic architectural drawing lines inside each board zone
+          if (reg.id === "ground-plan" || reg.id === "second-plan" || reg.id === "third-plan") {
+            const cx = rx + rw * 0.5;
+            ctx.strokeStyle = "#1e2622";
+            ctx.lineWidth = reg.id === "ground-plan" ? 3.5 : 2.2;
+            ctx.strokeRect(cx - rw * 0.14, ry + rh * 0.08, rw * 0.28, rh * 0.10);
+            ctx.strokeRect(cx - rw * 0.36, ry + rh * 0.18, rw * 0.72, rh * 0.12);
+            ctx.strokeRect(cx - rw * 0.22, ry + rh * 0.30, rw * 0.44, rh * 0.38);
+            // Red axis lines
+            ctx.strokeStyle = "rgba(210, 75, 75, 0.55)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(cx, ry + 40); ctx.lineTo(cx, ry + rh * 0.75);
+            ctx.stroke();
+          } else if (reg.id === "facade-south" || reg.id === "section-y" || reg.id === "facade-east" || reg.id === "hall-details") {
+            const by = ry + rh * 0.72;
+            ctx.strokeStyle = "#234c3d";
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(rx + 18, by); ctx.lineTo(rx + rw - 18, by);
+            ctx.stroke();
+            ctx.strokeStyle = "#303a35";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(rx + rw * 0.12, ry + rh * 0.32, rw * 0.76, rh * 0.40);
+            if (reg.id === "facade-south") {
+              const cols = ["#f7996e", "#a7b9a0", "#904e55", "#7ea8be"];
+              for (let c = 0; c < 8; c++) {
+                ctx.fillStyle = cols[c % cols.length];
+                ctx.fillRect(rx + rw * 0.38 + c * (rw * 0.03), ry + rh * 0.36, rw * 0.026, rh * 0.24);
+              }
+            }
+          } else if (reg.id === "site-analyses") {
+            ctx.strokeStyle = "#904e55";
+            ctx.lineWidth = 1.6;
+            for (let r = 0; r < 4; r++) {
+              for (let c = 0; c < 2; c++) {
+                ctx.beginPath();
+                ctx.arc(rx + rw * (0.28 + c * 0.44), ry + rh * (0.22 + r * 0.20), Math.min(rw, rh) * 0.12, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+          } else if (reg.id === "exploded-levels") {
+            ctx.strokeStyle = "#303a35";
+            ctx.lineWidth = 1.8;
+            for (let lv = 0; lv < 4; lv++) {
+              const ly = ry + rh * (0.18 + lv * 0.20);
+              ctx.beginPath();
+              ctx.moveTo(rx + rw * 0.5, ly);
+              ctx.lineTo(rx + rw * 0.86, ly + 36);
+              ctx.lineTo(rx + rw * 0.5, ly + 72);
+              ctx.lineTo(rx + rw * 0.14, ly + 36);
+              ctx.closePath();
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        });
+
+        intactBoardImg.src = cv.toDataURL("image/jpeg", 0.90);
+      }
+
+      function scheduleCompositeBoardRefresh() {
+        if (isRealBoardLoaded) return;
+        clearTimeout(boardRefreshTimer);
+        boardRefreshTimer = setTimeout(function () {
+          // Draw any loaded real drawings directly into their mapped regions on the composite sheet
+          const W = 2700, H = 1200;
+          const cv = document.createElement("canvas");
+          cv.width = W; cv.height = H;
+          const ctx = cv.getContext("2d");
+          ctx.fillStyle = "#f7f7f2";
+          ctx.fillRect(0, 0, W, H);
+
+          const jobs = BOARD_REGIONS.map(function (reg) {
+            return new Promise(function (resolve) {
+              const dSlot = reg.drawingSlug && drawingStore[reg.drawingSlug];
+              let url = dSlot && dSlot.isReal ? dSlot.url : null;
+              if (!url && reg.id === "ext-hero" && renderStore["ext-02"] && renderStore["ext-02"].isReal) {
+                url = renderStore["ext-02"].stage;
+              }
+              if (!url) { resolve(); return; }
+              const im = new Image();
+              im.onload = function () {
+                const rx = (reg.x / 100) * W, ry = (reg.y / 100) * H;
+                const rw = (reg.w / 100) * W, rh = (reg.h / 100) * H;
+                const sc = Math.min(rw / im.naturalWidth, rh / im.naturalHeight);
+                const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+                ctx.drawImage(im, rx + (rw - dw) / 2, ry + (rh - dh) / 2, dw, dh);
+                resolve();
+              };
+              im.onerror = () => resolve();
+              im.src = url;
+            });
+          });
+
+          Promise.all(jobs).then(function () {
+            if (!isRealBoardLoaded) {
+              intactBoardImg.src = cv.toDataURL("image/jpeg", 0.92);
+            }
+          });
+        }, 120);
+      }
+
+      /* Initializes instant architectural canvas fallbacks before local or hosted WebPs finish loading */
+      function initFallbacks() {
+        setAerialIntroImage(makeAerialBirdseyeFallbackDataUrl(), false);
+
+        [1, 2, 3].forEach(function (fl) {
+          floorPlanPngStore[fl] = makeTransparentPlanFallbackPng(fl);
+        });
+
+        EXTERIOR_RENDERS.forEach(function (shot, idx) {
+          const url = makeRenderFallbackDataUrl(shot, idx, "ext");
+          renderStore[shot.slug] = { stage: url, max: url, bestRes: 0, isReal: false };
+        });
+
+        INTERIOR_RENDERS.forEach(function (shot, idx) {
+          const url = makeRenderFallbackDataUrl(shot, idx, "int");
+          renderStore[shot.slug] = { stage: url, max: url, bestRes: 0, isReal: false };
+        });
+
+        DRAWINGS_LIST.forEach(function (d) {
+          const url = makeHighResDrawingSheetFallback(d.slug, d.title);
+          drawingStore[d.slug] = { url: url, bestRes: 0, isReal: false };
+        });
+
+        buildCompositeBoardCanvas();
+      }
+
+      /* Automatically loads real files when hosted on GitHub Pages / Netlify / Cloudflare Pages */
+      function probeHostedFiles() {
+        const isPublicHost = /(github\.io|netlify\.app|pages\.dev|vercel\.app)$/i.test(location.hostname);
+        if (isPublicHost) {
+          const helper = document.getElementById("localLoaderHelper");
+          const adminBtns = document.getElementById("boardAdminControls");
+          if (helper) helper.hidden = true;
+          if (adminBtns) adminBtns.hidden = true;
+        }
+        if (location.protocol === "blob:" || location.protocol === "about:") return;
+
+        // Probe dedicated bird's-eye campus aerial intro image candidates first
+        [
+          "img/aerial.webp",
+          "img/aerial.jpg",
+          "img/aerial.png",
+          "img/renders/aerial-2400.webp",
+          "img/renders/aerial.webp",
+          "img/renders/campus-aerial-2400.webp",
+          "img/renders/birdseye-2400.webp",
+          "img/intro.webp",
+          "img/intro.jpg"
+        ].forEach(function (candidate) {
+          const probe = new Image();
+          probe.onload = function () {
+            if (!isDedicatedAerialLoaded) setAerialIntroImage(candidate, true);
+          };
+          probe.src = candidate;
+        });
+
+        // Probe final presentation board image candidates (including exact "DESIGN UNIVERSITY DONE.jpg")
+        [
+          "img/board.webp",
+          "img/board.jpg",
+          "img/board.png",
+          "img/DESIGN UNIVERSITY DONE.jpg",
+          "DESIGN UNIVERSITY DONE.jpg",
+          "img/board_preview.jpg",
+          "board_preview.jpg"
+        ].forEach(function (candidate) {
+          const probe = new Image();
+          probe.onload = function () {
+            if (isRealBoardLoaded) return;
+            isRealBoardLoaded = true;
+            intactBoardImg.src = candidate;
+            boardStatusNote.textContent = "Full Architectural Presentation Board · Click any region to inspect in Ultra-HD";
+          };
+          probe.src = candidate;
+        });
+
+        // Probe real render WebPs
+        EXTERIOR_RENDERS.concat(INTERIOR_RENDERS).forEach(function (shot) {
+          [2400, 1200].forEach(function (res) {
+            const path = `img/renders/${shot.slug}-${res}.webp`;
+            const im = new Image();
+            im.onload = function () {
+              registerRealRenderUrl(shot.slug, path, res);
+              if (shot.slug === "iso" && !isDedicatedAerialLoaded) {
+                setAerialIntroImage(path, false);
+              }
+              syncRenderStages();
+            };
+            im.src = path;
+          });
+        });
+
+        // Probe real drawing WebPs (and auto-generate transparent floor plan minimap PNGs)
+        DRAWINGS_LIST.forEach(function (d) {
+          [3200, 2400, 1200].forEach(function (res) {
+            const path = `img/drawings/${d.slug}-${res}.webp`;
+            const im = new Image();
+            im.onload = function () {
+              registerRealDrawingUrl(d.slug, path, res);
+            };
+            im.src = path;
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------------
+         7B. LIVING AERIAL CLOUD DRIFT + VOLUMETRIC CLOUD ENGULF & PARTING TRANSITION
+         ------------------------------------------------------------------------- */
+      const introCloudCanvas = document.getElementById("introAmbientCloudCanvas");
+      const cloudTransCanvas = document.getElementById("cloudTransitionCanvas");
+      let cloudSpriteWarm = null;
+      let cloudSpriteMist = null;
+      let cloudSpriteShadow = null;
+
+      /* Pre-renders organic FBM (Fractal Brownian Motion) textured cumulus cloud sprites + soft ground cloud shadow */
+      function ensureCloudSprites() {
+        if (cloudSpriteWarm && cloudSpriteMist && cloudSpriteShadow) return;
+
+        // Deterministic 2D value noise + 5-octave FBM for realistic billowy cloud wisps & fibrous edges
+        function hash2(ix, iy, seed) {
+          const n = Math.sin(ix * 127.1 + iy * 311.7 + seed * 74.7) * 43758.5453123;
+          return n - Math.floor(n);
+        }
+        function valueNoise(x, y, seed) {
+          const ix = Math.floor(x), iy = Math.floor(y);
+          const fx = x - ix, fy = y - iy;
+          const ux = fx * fx * (3 - 2 * fx);
+          const uy = fy * fy * (3 - 2 * fy);
+          const a = hash2(ix, iy, seed);
+          const b = hash2(ix + 1, iy, seed);
+          const c = hash2(ix, iy + 1, seed);
+          const d = hash2(ix + 1, iy + 1, seed);
+          return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+        }
+        function fbm(x, y, seed) {
+          let val = 0, amp = 0.52, freq = 1;
+          for (let o = 0; o < 5; o++) {
+            val += amp * valueNoise(x * freq, y * freq, seed + o * 19);
+            freq *= 2.05;
+            amp *= 0.5;
+          }
+          return val;
+        }
+
+        function buildTexturedCloudSprite(topRGB, baseRGB, seed) {
+          const W = 420, H = 280;
+          const cv = document.createElement("canvas");
+          cv.width = W; cv.height = H;
+          const c = cv.getContext("2d");
+          const img = c.createImageData(W, H);
+          const d = img.data;
+
+          // Multi-lobe cumulus envelope warped by FBM turbulence
+          const lobes = [
+            { x: 0.50, y: 0.53, rx: 0.36, ry: 0.31, w: 1.0 },
+            { x: 0.31, y: 0.56, rx: 0.27, ry: 0.25, w: 0.88 },
+            { x: 0.70, y: 0.57, rx: 0.26, ry: 0.24, w: 0.86 },
+            { x: 0.44, y: 0.38, rx: 0.24, ry: 0.23, w: 0.84 },
+            { x: 0.61, y: 0.42, rx: 0.22, ry: 0.21, w: 0.78 }
+          ];
+
+          for (let py = 0; py < H; py++) {
+            const ny = py / H;
+            for (let px = 0; px < W; px++) {
+              const nx = px / W;
+              let env = 0;
+              for (let k = 0; k < lobes.length; k++) {
+                const lb = lobes[k];
+                const dx = (nx - lb.x) / lb.rx;
+                const dy = (ny - lb.y) / lb.ry;
+                const dist2 = dx * dx + dy * dy;
+                if (dist2 < 1.35) {
+                  const contrib = Math.max(0, 1 - Math.sqrt(dist2)) * lb.w;
+                  if (contrib > env) env = contrib;
+                }
+              }
+              if (env <= 0.01) continue;
+
+              // Domain-warped FBM cloud texture
+              const warp = fbm(nx * 4.2, ny * 4.2, seed + 7) * 0.35;
+              const n1 = fbm((nx + warp) * 6.8, (ny + warp) * 6.8, seed);
+              const detail = fbm(nx * 15.5, ny * 15.5, seed + 41);
+
+              // Eroded wispy edges + dense billowy core
+              const density = Math.max(0, Math.min(1, (env * 1.32 + (n1 - 0.48) * 0.78 + (detail - 0.5) * 0.24)));
+              const alpha = Math.pow(density, 1.35);
+              if (alpha <= 0.008) continue;
+
+              // Self-shadowing: sunlit top ridges vs atmospheric shaded cloud underside
+              const ridgeLight = Math.max(0, Math.min(1, (1 - ny) * 0.62 + n1 * 0.52 - 0.14));
+              const r = Math.round(baseRGB[0] + (topRGB[0] - baseRGB[0]) * ridgeLight);
+              const g = Math.round(baseRGB[1] + (topRGB[1] - baseRGB[1]) * ridgeLight);
+              const b = Math.round(baseRGB[2] + (topRGB[2] - baseRGB[2]) * ridgeLight);
+
+              const idx = (py * W + px) * 4;
+              d[idx] = r;
+              d[idx + 1] = g;
+              d[idx + 2] = b;
+              d[idx + 3] = Math.min(255, Math.round(alpha * 242));
+            }
+          }
+          c.putImageData(img, 0, 0);
+          return cv;
+        }
+
+        function buildShadowSprite() {
+          const S = 320;
+          const cv = document.createElement("canvas");
+          cv.width = S; cv.height = S;
+          const c = cv.getContext("2d");
+          const grd = c.createRadialGradient(S * 0.5, S * 0.5, S * 0.06, S * 0.5, S * 0.5, S * 0.48);
+          grd.addColorStop(0, "rgba(12, 18, 15, 0.36)");
+          grd.addColorStop(0.55, "rgba(12, 18, 15, 0.16)");
+          grd.addColorStop(1, "rgba(12, 18, 15, 0)");
+          c.fillStyle = grd;
+          c.fillRect(0, 0, S, S);
+          return cv;
+        }
+
+        cloudSpriteWarm = buildTexturedCloudSprite([255, 248, 238], [198, 196, 194], 11);
+        cloudSpriteMist = buildTexturedCloudSprite([246, 250, 248], [182, 194, 192], 37);
+        cloudSpriteShadow = buildShadowSprite();
+      }
+
+      /* Ambient High-Altitude Textured Clouds Drifting Across Bird's-Eye Campus (Leaves center mostly clear & atmospheric) */
+      const ambientClouds = [
+        { x: 0.06, y: 0.20, s: 0.56, speed: 0.013, alpha: 0.58, warm: true, shadow: true },
+        { x: 0.45, y: 0.14, s: 0.68, speed: 0.009, alpha: 0.50, warm: false, shadow: false },
+        { x: 0.82, y: 0.24, s: 0.62, speed: 0.015, alpha: 0.60, warm: true, shadow: true },
+        { x: 0.16, y: 0.50, s: 0.50, speed: 0.017, alpha: 0.42, warm: false, shadow: true },
+        { x: 0.86, y: 0.54, s: 0.54, speed: 0.012, alpha: 0.46, warm: true, shadow: true },
+        { x: 0.56, y: 0.66, s: 0.46, speed: 0.016, alpha: 0.34, warm: true, shadow: true },
+        { x: 0.24, y: 0.84, s: 0.72, speed: 0.011, alpha: 0.56, warm: false, shadow: false },
+        { x: 0.78, y: 0.86, s: 0.68, speed: 0.014, alpha: 0.54, warm: true, shadow: false }
+      ];
+
+      let lastAmbientTs = 0;
+      let ambientRafId = null;
+
+      function tickAmbientIntroClouds(ts) {
+        if (!isIntroActive) {
+          ambientRafId = null;
+          return;
+        }
+        ensureCloudSprites();
+        const dt = lastAmbientTs ? Math.min(0.06, (ts - lastAmbientTs) / 1000) : 0.016;
+        lastAmbientTs = ts;
+
+        const w = introCloudCanvas.clientWidth || window.innerWidth;
+        const h = introCloudCanvas.clientHeight || window.innerHeight;
+        if (introCloudCanvas.width !== w || introCloudCanvas.height !== h) {
+          introCloudCanvas.width = w;
+          introCloudCanvas.height = h;
+        }
+
+        const ctx = introCloudCanvas.getContext("2d");
+        ctx.clearRect(0, 0, w, h);
+        const baseDim = Math.max(w, h);
+
+        ambientClouds.forEach(function (cl) {
+          cl.x += cl.speed * dt;
+          if (cl.x > 1.36) cl.x = -0.36;
+
+          const sizeW = baseDim * cl.s;
+          const sizeH = sizeW * 0.66;
+          const px = cl.x * w - sizeW * 0.5;
+          const py = cl.y * h - sizeH * 0.5;
+
+          // Subtle ground cloud shadow offset diagonally below the cloud mass for real aerial depth
+          if (cl.shadow) {
+            ctx.save();
+            ctx.globalAlpha = cl.alpha * 0.45;
+            ctx.drawImage(cloudSpriteShadow, px + sizeW * 0.07, py + sizeH * 0.18, sizeW * 0.88, sizeH * 0.72);
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = cl.alpha;
+          ctx.drawImage(cl.warm ? cloudSpriteWarm : cloudSpriteMist, px, py, sizeW, sizeH);
+          ctx.restore();
+        });
+
+        ambientRafId = requestAnimationFrame(tickAmbientIntroClouds);
+      }
+
+      function openAerialIntroScreen() {
+        isIntroActive = true;
+        aerialIntroOverlay.hidden = false;
+        document.body.style.overflow = "hidden";
+        restartExteriorAutoTimer();
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !ambientRafId) {
+          lastAmbientTs = 0;
+          ambientRafId = requestAnimationFrame(tickAmbientIntroClouds);
+        }
+      }
+
+      /* Full-Screen Cloud Engulf -> Switch to Golden Hour Scene -> Cloud Part & Scatter Transition */
+      let isCloudTransitioning = false;
+      function runCloudTourTransition() {
+        if (isCloudTransitioning) return;
+        isCloudTransitioning = true;
+
+        // Reduced-motion accessibility fallback
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          isIntroActive = false;
+          aerialIntroOverlay.hidden = true;
+          document.body.style.overflow = "";
+          window.scrollTo(0, 0);
+          setExteriorShot(0, true);
+          isCloudTransitioning = false;
+          return;
+        }
+
+        ensureCloudSprites();
+        cloudTransCanvas.hidden = false;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        cloudTransCanvas.width = w;
+        cloudTransCanvas.height = h;
+        const ctx = cloudTransCanvas.getContext("2d");
+
+        // Generate 26 radial cloud banks around the screen perimeter that surge inward & then part outward
+        const banks = [];
+        const totalBanks = 26;
+        for (let i = 0; i < totalBanks; i++) {
+          const angle = (i / totalBanks) * Math.PI * 2 + (i % 3) * 0.14;
+          const ring = (i % 3) / 2; // 0 (inner), 0.5 (mid), 1 (outer)
+          banks.push({
+            angle: angle,
+            outerDist: Math.hypot(w, h) * (0.64 + ring * 0.32),
+            closedDist: Math.hypot(w, h) * (0.04 + ring * 0.22),
+            size: Math.max(w, h) * (0.58 + (i % 4) * 0.13),
+            warm: i % 2 === 0,
+            rotOffset: (i % 5 - 2) * 0.08
+          });
+        }
+
+        const ENGULF_MS = 960;
+        const HOLD_MS = 140;
+        const PART_MS = 1220;
+        const TOTAL_MS = ENGULF_MS + HOLD_MS + PART_MS;
+        let switchedToMainSite = false;
+        const t0 = performance.now();
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function frame(now) {
+          const elapsed = now - t0;
+          const cw = cloudTransCanvas.width;
+          const ch = cloudTransCanvas.height;
+          ctx.clearRect(0, 0, cw, ch);
+
+          let coverProgress = 0; // 0 = open sky, 1 = 100% cloud cover
+          let isParting = false;
+
+          if (elapsed <= ENGULF_MS) {
+            coverProgress = easeInOutCubic(Math.min(1, elapsed / ENGULF_MS));
+          } else if (elapsed <= ENGULF_MS + HOLD_MS) {
+            coverProgress = 1;
+            if (!switchedToMainSite) {
+              switchedToMainSite = true;
+              // Switch underneath thick cloud blanket: hide intro & reveal Golden Hour scene (Shot 01)
+              isIntroActive = false;
+              aerialIntroOverlay.hidden = true;
+              document.body.style.overflow = "";
+              window.scrollTo(0, 0);
+              setExteriorShot(0, true);
+              updateHeaderContrastOnScroll();
+            }
+          } else {
+            isParting = true;
+            if (!switchedToMainSite) {
+              switchedToMainSite = true;
+              isIntroActive = false;
+              aerialIntroOverlay.hidden = true;
+              document.body.style.overflow = "";
+              window.scrollTo(0, 0);
+              setExteriorShot(0, true);
+              updateHeaderContrastOnScroll();
+            }
+            const partT = Math.min(1, (elapsed - ENGULF_MS - HOLD_MS) / PART_MS);
+            coverProgress = 1 - easeOutCubic(partT);
+          }
+
+          // Seamless sunlit golden-mist atmospheric veil at peak cloud density so zero seam flashes
+          const veilAlpha = Math.pow(Math.max(0, (coverProgress - 0.25) / 0.75), 1.45);
+          if (veilAlpha > 0.005) {
+            const vg = ctx.createLinearGradient(0, 0, 0, ch);
+            vg.addColorStop(0, `rgba(246, 241, 233, ${veilAlpha})`);
+            vg.addColorStop(0.55, `rgba(238, 236, 229, ${veilAlpha})`);
+            vg.addColorStop(1, `rgba(249, 226, 204, ${veilAlpha})`);
+            ctx.fillStyle = vg;
+            ctx.fillRect(0, 0, cw, ch);
+          }
+
+          // Draw converging / parting volumetric cloud banks radially around viewport center
+          const cx = cw * 0.5;
+          const cy = ch * 0.5;
+          banks.forEach(function (b) {
+            const spreadFactor = isParting ? (1.14 - coverProgress * 1.14) : (1 - coverProgress);
+            const dist = b.closedDist + (b.outerDist - b.closedDist) * spreadFactor;
+            const px = cx + Math.cos(b.angle + b.rotOffset * (1 - coverProgress)) * dist;
+            const py = cy + Math.sin(b.angle + b.rotOffset * (1 - coverProgress)) * dist;
+            const scale = 0.82 + 0.42 * coverProgress;
+            const wSize = b.size * scale;
+            const hSize = wSize * 0.76;
+
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, coverProgress * 1.25);
+            ctx.drawImage(b.warm ? cloudSpriteWarm : cloudSpriteMist, px - wSize * 0.5, py - hSize * 0.5, wSize, hSize);
+            ctx.restore();
+          });
+
+          if (elapsed < TOTAL_MS) {
+            requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, cw, ch);
+            cloudTransCanvas.hidden = true;
+            isCloudTransitioning = false;
+            restartExteriorAutoTimer();
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      document.getElementById("startCampusTourBtn").addEventListener("click", runCloudTourTransition);
+      document.getElementById("replayAerialIntroBtn").addEventListener("click", openAerialIntroScreen);
+
+      /* -------------------------------------------------------------------------
+         8. EXTERIOR STAGE VIEWER + 8-SECOND AUTOMATIC SLIDESHOW
+         ------------------------------------------------------------------------- */
+      const EXT_CYCLE_MS = 8000; // 8 seconds per exterior render
+      const INT_CYCLE_MS = 8000; // 8 seconds per interior render
+
+      let extIdx = 0;
+      let extAutoPlay = true;
+      let extVisible = true;
+      let extTimer = null;
+
+      const extStageImg = document.getElementById("extStageImg");
+      const extIndexLabel = document.getElementById("extIndexLabel");
+      const extTitle = document.getElementById("extTitle");
+      const extSubtitle = document.getElementById("extSubtitle");
+      const extIndicators = document.getElementById("extIndicators");
+      const extAutoBtn = document.getElementById("extAutoBtn");
+
+      function restartExteriorAutoTimer() {
+        clearTimeout(extTimer);
+        extIndicators.classList.toggle("is-paused", !extAutoPlay || !extVisible || isIntroActive);
+        if (!extAutoPlay || !extVisible || isIntroActive) return;
+        extTimer = setTimeout(function () {
+          if (document.getElementById("renderModal").classList.contains("is-open")) {
+            restartExteriorAutoTimer();
+            return;
+          }
+          setExteriorShot(extIdx + 1);
+        }, EXT_CYCLE_MS);
+      }
+
+      function buildExteriorIndicators() {
+        extIndicators.innerHTML = "";
+        EXTERIOR_RENDERS.forEach(function (it, i) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "tab");
+          b.dataset.label = String(i + 1).padStart(2, "0");
+          b.addEventListener("click", function () { setExteriorShot(i); });
+          extIndicators.appendChild(b);
+        });
+      }
+
+      function setExteriorShot(nextIdx, immediate) {
+        extIdx = (nextIdx + EXTERIOR_RENDERS.length) % EXTERIOR_RENDERS.length;
+        const shot = EXTERIOR_RENDERS[extIdx];
+        const apply = function () {
+          extStageImg.src = renderStore[shot.slug].stage;
+          extStageImg.alt = shot.title;
+          extIndexLabel.textContent = `${String(extIdx + 1).padStart(2, "0")} / ${String(EXTERIOR_RENDERS.length).padStart(2, "0")}`;
+          extTitle.textContent = shot.title;
+          extSubtitle.textContent = shot.desc;
+          extStageImg.classList.remove("is-fading");
+        };
+        if (immediate) apply();
+        else {
+          extStageImg.classList.add("is-fading");
+          setTimeout(apply, 160);
+        }
+        Array.from(extIndicators.children).forEach(function (b, i) {
+          const on = i === extIdx;
+          b.className = on
+            ? "tab-progress-track text-peach pb-1 cursor-pointer transition-colors"
+            : "text-white/70 hover:text-white pb-1 cursor-pointer transition-colors";
+          b.style.setProperty("--cycle-ms", EXT_CYCLE_MS + "ms");
+          b.innerHTML = on
+            ? `<span>${b.dataset.label}</span><span class="tab-progress-bar"></span>`
+            : `<span>${b.dataset.label}</span>`;
+        });
+        restartExteriorAutoTimer();
+      }
+
+      extAutoBtn.addEventListener("click", function () {
+        extAutoPlay = !extAutoPlay;
+        extAutoBtn.textContent = extAutoPlay ? "AUTO 8s ❚❚" : "AUTO 8s ▶";
+        setExteriorShot(extIdx, true);
+      });
+
+      document.getElementById("extPrevBtn").addEventListener("click", () => setExteriorShot(extIdx - 1));
+      document.getElementById("extNextBtn").addEventListener("click", () => setExteriorShot(extIdx + 1));
+      document.getElementById("extZoomBtn").addEventListener("click", () => openRenderModal(EXTERIOR_RENDERS, extIdx));
+      extStageImg.addEventListener("click", () => openRenderModal(EXTERIOR_RENDERS, extIdx));
+
+      /* -------------------------------------------------------------------------
+         9. INTACT PRESENTATION BOARD -> DIRECT FLIP TRANSITION INTO ULTRA-HD SHEET
+         ------------------------------------------------------------------------- */
+      const boardHotspotLayer = document.getElementById("boardHotspotLayer");
+      const boardQuickNav = document.getElementById("boardQuickNav");
+      const adjustZonesBtn = document.getElementById("adjustZonesBtn");
+      const exportZonesBtn = document.getElementById("exportZonesBtn");
+
+      let editZonesMode = false;
+      let lastClickedBoardRegionId = null;
+      let boardCropCache = {};
+
+      intactBoardImg.addEventListener("load", function () {
+        boardCropCache = {};
+      });
+
+      /* Crops the exact region directly from the loaded Presentation Board at 100% native pixel resolution */
+      function cropBoardRegionDataUrl(reg) {
+        if (!intactBoardImg || !intactBoardImg.naturalWidth || !intactBoardImg.naturalHeight) {
+          return intactBoardImg ? intactBoardImg.src : "";
+        }
+        const cacheKey = `${reg.id}_${reg.x}_${reg.y}_${reg.w}_${reg.h}_${intactBoardImg.naturalWidth}`;
+        if (boardCropCache[cacheKey]) {
+          return boardCropCache[cacheKey];
+        }
+
+        const natW = intactBoardImg.naturalWidth;
+        const natH = intactBoardImg.naturalHeight;
+        const padX = 0.22;
+        const padY = 0.32;
+        const rx = Math.max(0, reg.x - padX);
+        const ry = Math.max(0, reg.y - padY);
+        const rw = Math.min(100 - rx, reg.w + padX * 2);
+        const rh = Math.min(100 - ry, reg.h + padY * 2);
+
+        const sx = Math.round((rx / 100) * natW);
+        const sy = Math.round((ry / 100) * natH);
+        const sw = Math.max(16, Math.round((rw / 100) * natW));
+        const sh = Math.max(16, Math.round((rh / 100) * natH));
+
+        try {
+          const cv = document.createElement("canvas");
+          cv.width = sw;
+          cv.height = sh;
+          const ctx = cv.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, sw, sh);
+          ctx.drawImage(intactBoardImg, sx, sy, sw, sh, 0, 0, sw, sh);
+          const croppedUrl = cv.toDataURL("image/jpeg", 0.96);
+          boardCropCache[cacheKey] = croppedUrl;
+          return croppedUrl;
+        } catch (err) {
+          return intactBoardImg.src;
+        }
+      }
+
+      function getHighResUrlForBoardRegion(reg) {
+        // Project Brief, Demand & Interest, Concept, and Exploded Diagram ALWAYS zoom straight from the Presentation Board itself
+        if (reg.preferBoardCrop) {
+          return cropBoardRegionDataUrl(reg);
+        }
+        if (reg.drawingSlug && drawingStore[reg.drawingSlug] && drawingStore[reg.drawingSlug].isReal) {
+          return drawingStore[reg.drawingSlug].url;
+        }
+        if (reg.renderSlug && renderStore[reg.renderSlug] && renderStore[reg.renderSlug].isReal) {
+          return renderStore[reg.renderSlug].max;
+        }
+        // If a board image is loaded, crop directly from the board instead of showing any synthetic diagram
+        if (isRealBoardLoaded) {
+          return cropBoardRegionDataUrl(reg);
+        }
+        if (reg.drawingSlug && drawingStore[reg.drawingSlug]) {
+          return drawingStore[reg.drawingSlug].url;
+        }
+        if (reg.renderSlug && renderStore[reg.renderSlug]) {
+          return renderStore[reg.renderSlug].max;
+        }
+        return cropBoardRegionDataUrl(reg);
+      }
+
+      function buildBoardModalSlides() {
+        return BOARD_REGIONS.map(function (reg) {
+          return {
+            regionId: reg.id,
+            title: reg.title,
+            isConcept: Boolean(reg.isConcept),
+            getCustomUrl: function () { return getHighResUrlForBoardRegion(reg); }
+          };
+        });
+      }
+
+      function openBoardRegionUltraHdWithFlip(reg, idx) {
+        if (editZonesMode || !reg) return;
+        lastClickedBoardRegionId = reg.id;
+
+        const boxEl = boardHotspotLayer.querySelector(`[data-region-id="${reg.id}"]`);
+        const fromRect = boxEl ? boxEl.getBoundingClientRect() : null;
+        const slides = buildBoardModalSlides();
+        openRenderModal(slides, idx, true, fromRect);
+      }
+
+      function buildBoardRegionsAndPills() {
+        boardQuickNav.innerHTML = "";
+        boardHotspotLayer.innerHTML = "";
+
+        BOARD_REGIONS.forEach(function (reg, idx) {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "px-3.5 py-1.5 rounded-full text-xs font-display font-semibold bg-white border border-ink/20 text-ink/85 hover:bg-forest hover:border-forest hover:text-white whitespace-nowrap cursor-pointer transition-colors";
+          pill.textContent = `${String(idx + 1).padStart(2, "0")} · ${reg.title}`;
+          pill.addEventListener("click", () => openBoardRegionUltraHdWithFlip(reg, idx));
+          boardQuickNav.appendChild(pill);
+
+          const box = document.createElement("div");
+          box.setAttribute("role", "button");
+          box.setAttribute("tabindex", "0");
+          box.dataset.regionId = reg.id;
+          box.className = "board-region";
+          box.style.left = reg.x + "%";
+          box.style.top = reg.y + "%";
+          box.style.width = reg.w + "%";
+          box.style.height = reg.h + "%";
+
+          box.innerHTML = `
+            <div class="region-floating-label">
+              <div class="text-[10px] font-display uppercase tracking-[0.15em] text-peach font-bold">
+                ${reg.isConcept ? "Open Ultra-HD + Survey & Capacity/GFA ↗" : "Open Ultra-HD Sheet ↗"}
+              </div>
+              <div class="text-xs font-display font-bold text-white truncate">${reg.title}</div>
+            </div>
+            <span class="region-resize-handle" data-resize-handle="true"></span>
+          `;
+
+          box.addEventListener("click", function (e) {
+            if (editZonesMode) return;
+            e.stopPropagation();
+            openBoardRegionUltraHdWithFlip(reg, idx);
+          });
+          box.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openBoardRegionUltraHdWithFlip(reg, idx);
+            }
+          });
+
+          attachZoneEditorHandlers(box, reg);
+          boardHotspotLayer.appendChild(box);
+        });
+      }
+
+      function attachZoneEditorHandlers(boxEl, reg) {
+        let mode = null, sx = 0, sy = 0, orig = null;
+        boxEl.addEventListener("mousedown", function (e) {
+          if (!editZonesMode) return;
+          e.stopPropagation();
+          e.preventDefault();
+          mode = e.target.dataset.resizeHandle ? "resize" : "move";
+          sx = e.clientX; sy = e.clientY;
+          orig = { x: reg.x, y: reg.y, w: reg.w, h: reg.h };
+
+          const onMove = function (ev) {
+            const rect = boardHotspotLayer.getBoundingClientRect();
+            const dxPct = ((ev.clientX - sx) / rect.width) * 100;
+            const dyPct = ((ev.clientY - sy) / rect.height) * 100;
+            if (mode === "move") {
+              reg.x = Math.max(0, Math.min(100 - reg.w, +(orig.x + dxPct).toFixed(2)));
+              reg.y = Math.max(0, Math.min(100 - reg.h, +(orig.y + dyPct).toFixed(2)));
+            } else {
+              reg.w = Math.max(6, Math.min(100 - reg.x, +(orig.w + dxPct).toFixed(2)));
+              reg.h = Math.max(6, Math.min(100 - reg.y, +(orig.h + dyPct).toFixed(2)));
+            }
+            boxEl.style.left = reg.x + "%";
+            boxEl.style.top = reg.y + "%";
+            boxEl.style.width = reg.w + "%";
+            boxEl.style.height = reg.h + "%";
+          };
+          const onUp = function () {
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+          };
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+        });
+      }
+
+      adjustZonesBtn.addEventListener("click", function () {
+        editZonesMode = !editZonesMode;
+        boardHotspotLayer.classList.toggle("edit-mode", editZonesMode);
+        exportZonesBtn.hidden = !editZonesMode;
+        adjustZonesBtn.textContent = editZonesMode ? "Done Adjusting" : "Adjust Zones";
+        adjustZonesBtn.className = editZonesMode
+          ? "px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-[0.13em] font-bold bg-peach text-ink cursor-pointer"
+          : "px-3.5 py-1.5 rounded-full text-[11px] font-display uppercase tracking-[0.13em] font-bold border border-ink/30 hover:border-rose hover:text-rose transition-colors cursor-pointer";
+      });
+
+      exportZonesBtn.addEventListener("click", function () {
+        const json = JSON.stringify(BOARD_REGIONS, null, 2);
+        const ta = document.createElement("textarea");
+        ta.value = json;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(ta);
+        showToast("✓ Copied custom board zones JSON to clipboard");
+      });
+
+      document.getElementById("loadBoardImgBtn").addEventListener("click", function () {
+        document.getElementById("masterBoardFileInput").click();
+      });
+      document.getElementById("pickBoardDirectBtn").addEventListener("click", function () {
+        document.getElementById("masterBoardFileInput").click();
+      });
+      document.getElementById("masterBoardFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        isRealBoardLoaded = true;
+        intactBoardImg.src = URL.createObjectURL(file);
+        boardStatusNote.textContent = `Loaded "${file.name}" · Click any component region for smooth Ultra-HD transition`;
+        showToast(`✓ Loaded Presentation Board: ${file.name}`);
+      });
+
+      /* -------------------------------------------------------------------------
+         10. INTERIOR STAGE + 20-SECOND AUTO-CYCLE + 1:1 ALIGNED MINIMAP & PIN CALIBRATOR
+         ------------------------------------------------------------------------- */
+      let intIdx = 0;
+      let activeFloor = 1;
+      let intAutoPlay = true;
+      let intVisible = false;
+      let intTimer = null;
+      let editPinsMode = false; // Cone direction aiming mode
+      let unlockPinDrag = false; // Pins stay 100% locked unless explicitly unlocked
+
+      const intStageImg = document.getElementById("intStageImg");
+      const intCounter = document.getElementById("intCounter");
+      const intLevelBadge = document.getElementById("intLevelBadge");
+      const intTitle = document.getElementById("intTitle");
+      const intDesc = document.getElementById("intDesc");
+      const intRoomPills = document.getElementById("intRoomPills");
+      const intAutoBtn = document.getElementById("intAutoBtn");
+      const minimapPlanBox = document.getElementById("minimapPlanBox");
+      const minimapPlanPng = document.getElementById("minimapPlanPng");
+      const minimapOverlaySvg = document.getElementById("minimapOverlaySvg");
+      const minimapFloorText = document.getElementById("minimapFloorText");
+      const minimapConeGroup = document.getElementById("minimapConeGroup");
+      const minimapPinsGroup = document.getElementById("minimapPinsGroup");
+      const adjustPinsBtn = document.getElementById("adjustPinsBtn");
+      const copyPinsBtn = document.getElementById("copyPinsBtn");
+      const coneRotateToolbar = document.getElementById("coneRotateToolbar");
+      const coneRotLeftBtn = document.getElementById("coneRotLeftBtn");
+      const coneRotRightBtn = document.getElementById("coneRotRightBtn");
+      const togglePinUnlockBtn = document.getElementById("togglePinUnlockBtn");
+
+      const FLOOR_TITLES = {
+        1: "1F PLAN · +0.20 / +1.20 M",
+        2: "2F PLAN · +3.60 / +4.80 M",
+        3: "3F PLAN · +7.20 / +8.60 M"
+      };
+
+      function restartInteriorAutoTimer() {
+        clearTimeout(intTimer);
+        intRoomPills.classList.toggle("is-paused", !intAutoPlay || !intVisible || editPinsMode);
+        if (!intAutoPlay || !intVisible || editPinsMode) return;
+        intTimer = setTimeout(function () {
+          if (document.getElementById("renderModal").classList.contains("is-open")) {
+            restartInteriorAutoTimer();
+            return;
+          }
+          setInteriorShot(intIdx + 1);
+        }, INT_CYCLE_MS);
+      }
+
+      function buildInteriorPills() {
+        intRoomPills.innerHTML = "";
+        INTERIOR_RENDERS.forEach(function (shot, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("role", "tab");
+          btn.dataset.label = `${String(idx + 1).padStart(2, "0")} · ${shot.title}`;
+          btn.addEventListener("click", () => setInteriorShot(idx));
+          intRoomPills.appendChild(btn);
+        });
+      }
+
+      function saveCustomPinsToStorage() {
+        try {
+          const pinPosMap = {};
+          const angleMap = {};
+          INTERIOR_RENDERS.forEach(function (r) {
+            pinPosMap[r.slug] = r.cam;
+            angleMap[r.slug] = r.cam.angle;
+          });
+          localStorage.setItem("du_custom_pins_v7", JSON.stringify(pinPosMap));
+          localStorage.setItem("du_custom_angles_v8", JSON.stringify(angleMap));
+        } catch (e) {}
+      }
+
+      /* Aim active camera cone directly toward cursor on minimap WITHOUT moving pin (x, y) */
+      function aimActiveConeTowardClientPoint(clientX, clientY) {
+        const shot = INTERIOR_RENDERS[intIdx];
+        if (!shot || shot.floor !== activeFloor) return;
+        const rect = minimapPlanBox.getBoundingClientRect();
+        const tx = ((clientX - rect.left) / rect.width) * 100;
+        const ty = ((clientY - rect.top) / rect.height) * 100;
+        const dx = tx - shot.cam.x;
+        const dy = ty - shot.cam.y;
+        if (Math.hypot(dx, dy) < 1.2) return;
+        shot.cam.angle = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
+        saveCustomPinsToStorage();
+        renderMinimap();
+      }
+
+      minimapOverlaySvg.addEventListener("mousedown", function (e) {
+        if (!editPinsMode || unlockPinDrag) return;
+        if (e.target.closest("[data-pin-node]")) return;
+        e.preventDefault();
+        aimActiveConeTowardClientPoint(e.clientX, e.clientY);
+        const onAimMove = function (ev) { aimActiveConeTowardClientPoint(ev.clientX, ev.clientY); };
+        const onAimUp = function () {
+          window.removeEventListener("mousemove", onAimMove);
+          window.removeEventListener("mouseup", onAimUp);
+        };
+        window.addEventListener("mousemove", onAimMove);
+        window.addEventListener("mouseup", onAimUp);
+      });
+
+      function renderMinimap() {
+        const current = INTERIOR_RENDERS[intIdx];
+        const ar = floorPlanAspect[activeFloor] || 0.84;
+        const vbH = +(100 / ar).toFixed(2);
+
+        // Lock container aspect ratio & SVG viewBox height so X (0..100%) and Y (0..100%) map 1:1 with perfectly round pins
+        minimapPlanBox.style.aspectRatio = `${ar} / 1`;
+        minimapOverlaySvg.setAttribute("viewBox", `0 0 100 ${vbH}`);
+        minimapOverlaySvg.style.cursor = (editPinsMode && !unlockPinDrag) ? "crosshair" : "default";
+
+        minimapPlanPng.src = floorPlanPngStore[activeFloor] || floorPlanPngStore[1];
+        minimapFloorText.textContent = editPinsMode
+          ? (unlockPinDrag ? "DRAG PIN TO MOVE" : "CLICK PLAN TO AIM CONE")
+          : (FLOOR_TITLES[activeFloor] || "1F PLAN");
+
+        document.querySelectorAll("[data-floor-btn]").forEach(function (btn) {
+          const on = Number(btn.dataset.floorBtn) === activeFloor;
+          btn.className = on
+            ? "text-xs font-display font-bold tracking-[0.14em] text-peach border-b-2 border-peach pb-0.5 cursor-pointer"
+            : "text-xs font-display font-bold tracking-[0.14em] text-white/70 hover:text-white pb-0.5 cursor-pointer";
+        });
+
+        // Directional Viewing Angle Cone (#f7996e)
+        minimapConeGroup.innerHTML = "";
+        if (current.floor === activeFloor) {
+          const cx = current.cam.x;
+          const cy = (current.cam.y / 100) * vbH;
+          const angle = current.cam.angle;
+          const cone = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          cone.setAttribute("d", `M ${cx} ${cy} L ${cx + 25} ${cy - 13.5} A 28 28 0 0 1 ${cx + 25} ${cy + 13.5} Z`);
+          cone.setAttribute("fill", "url(#camConeGrad)");
+          cone.setAttribute("transform", `rotate(${angle} ${cx} ${cy})`);
+          minimapConeGroup.appendChild(cone);
+        }
+
+        // Clickable Camera Pins (Positions LOCKED by default in Aim Cone mode!)
+        minimapPinsGroup.innerHTML = "";
+        INTERIOR_RENDERS.forEach(function (shot, idx) {
+          const isCurrent = idx === intIdx;
+          const sameFloor = shot.floor === activeFloor;
+          if (!sameFloor && !isCurrent && editPinsMode) return;
+
+          const cx = shot.cam.x;
+          const cy = (shot.cam.y / 100) * vbH;
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.dataset.pinNode = "true";
+          g.style.cursor = (editPinsMode && unlockPinDrag) ? "move" : "pointer";
+          g.setAttribute("opacity", isCurrent ? "1" : (sameFloor ? "0.94" : "0.24"));
+
+          const tip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          tip.textContent = editPinsMode
+            ? (unlockPinDrag ? `Drag to move "${shot.title}"` : `Select "${shot.title}" (click plan or ↺/↻ to rotate cone)`)
+            : `${shot.title} (${shot.levelBadge})`;
+          g.appendChild(tip);
+
+          if (isCurrent) {
+            const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            ring.setAttribute("cx", String(cx));
+            ring.setAttribute("cy", String(cy));
+            ring.setAttribute("r", "7.4");
+            ring.setAttribute("fill", "rgba(247, 153, 110, 0.48)");
+            ring.setAttribute("class", "cam-pulse-ring");
+            g.appendChild(ring);
+          }
+
+          const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          hit.setAttribute("cx", String(cx));
+          hit.setAttribute("cy", String(cy));
+          hit.setAttribute("r", "9");
+          hit.setAttribute("fill", "transparent");
+          g.appendChild(hit);
+
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", String(cx));
+          dot.setAttribute("cy", String(cy));
+          dot.setAttribute("r", isCurrent ? "4.3" : "3.1");
+          dot.setAttribute("fill", isCurrent ? "#f7996e" : "#ffffff");
+          dot.setAttribute("stroke", "#141a17");
+          dot.setAttribute("stroke-width", "1.4");
+          g.appendChild(dot);
+
+          g.addEventListener("mousedown", function (e) {
+            if (!editPinsMode || !unlockPinDrag) return;
+            e.stopPropagation();
+            e.preventDefault();
+            if (idx !== intIdx) setInteriorShot(idx, true);
+
+            const onMove = function (ev) {
+              const rect = minimapPlanBox.getBoundingClientRect();
+              shot.cam.x = +Math.max(4, Math.min(96, ((ev.clientX - rect.left) / rect.width) * 100)).toFixed(1);
+              shot.cam.y = +Math.max(4, Math.min(96, ((ev.clientY - rect.top) / rect.height) * 100)).toFixed(1);
+              saveCustomPinsToStorage();
+              renderMinimap();
+            };
+            const onUp = function () {
+              window.removeEventListener("mousemove", onMove);
+              window.removeEventListener("mouseup", onUp);
+            };
+            window.addEventListener("mousemove", onMove);
+            window.addEventListener("mouseup", onUp);
+          });
+
+          g.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (idx !== intIdx) {
+              setInteriorShot(idx, editPinsMode);
+            } else if (editPinsMode && !unlockPinDrag) {
+              shot.cam.angle = (shot.cam.angle + 45) % 360;
+              saveCustomPinsToStorage();
+              renderMinimap();
+            }
+          });
+          minimapPinsGroup.appendChild(g);
+        });
+      }
+
+      function setInteriorShot(nextIdx, immediate) {
+        intIdx = (nextIdx + INTERIOR_RENDERS.length) % INTERIOR_RENDERS.length;
+        const shot = INTERIOR_RENDERS[intIdx];
+        activeFloor = shot.floor;
+
+        const apply = function () {
+          intStageImg.src = renderStore[shot.slug].stage;
+          intStageImg.alt = shot.title;
+          intCounter.textContent = `INT ${String(intIdx + 1).padStart(2, "0")} / ${String(INTERIOR_RENDERS.length).padStart(2, "0")}`;
+          intLevelBadge.textContent = shot.levelBadge;
+          intTitle.textContent = shot.title;
+          intDesc.textContent = shot.desc;
+          intStageImg.classList.remove("is-fading");
+        };
+
+        if (immediate) apply();
+        else {
+          intStageImg.classList.add("is-fading");
+          setTimeout(apply, 160);
+        }
+
+        Array.from(intRoomPills.children).forEach(function (pill, i) {
+          const on = i === intIdx;
+          pill.className = on
+            ? "tab-progress-track text-xs font-display font-bold text-peach pb-1 whitespace-nowrap cursor-pointer transition-colors"
+            : "text-xs font-display font-medium text-white/75 hover:text-white pb-1 whitespace-nowrap cursor-pointer transition-colors";
+          pill.style.setProperty("--cycle-ms", INT_CYCLE_MS + "ms");
+          pill.innerHTML = on
+            ? `<span>${pill.dataset.label}</span><span class="tab-progress-bar"></span>`
+            : `<span>${pill.dataset.label}</span>`;
+        });
+
+        renderMinimap();
+        restartInteriorAutoTimer();
+      }
+
+      intAutoBtn.addEventListener("click", function () {
+        intAutoPlay = !intAutoPlay;
+        intAutoBtn.textContent = intAutoPlay ? "AUTO 8s ❚❚" : "AUTO 8s ▶";
+        setInteriorShot(intIdx, true);
+      });
+
+      adjustPinsBtn.addEventListener("click", function () {
+        editPinsMode = !editPinsMode;
+        if (!editPinsMode) unlockPinDrag = false;
+        copyPinsBtn.hidden = !editPinsMode;
+        coneRotateToolbar.hidden = !editPinsMode;
+        togglePinUnlockBtn.textContent = "🔒 Pins Locked";
+        adjustPinsBtn.textContent = editPinsMode ? "✓ Done Aiming" : "🧭 Aim Cone";
+        adjustPinsBtn.className = editPinsMode
+          ? "rounded-full bg-peach text-ink px-3 py-1.5 text-[11px] font-display font-bold tracking-wide cursor-pointer whitespace-nowrap"
+          : "rounded-full bg-white/10 hover:bg-peach hover:text-ink text-white px-3 py-1.5 text-[11px] font-display font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap";
+        if (editPinsMode) {
+          document.getElementById("interior").scrollIntoView({ behavior: "smooth" });
+        }
+        renderMinimap();
+        restartInteriorAutoTimer();
+      });
+
+      coneRotLeftBtn.addEventListener("click", function () {
+        const shot = INTERIOR_RENDERS[intIdx];
+        shot.cam.angle = (shot.cam.angle - 15 + 360) % 360;
+        saveCustomPinsToStorage();
+        renderMinimap();
+      });
+
+      coneRotRightBtn.addEventListener("click", function () {
+        const shot = INTERIOR_RENDERS[intIdx];
+        shot.cam.angle = (shot.cam.angle + 15) % 360;
+        saveCustomPinsToStorage();
+        renderMinimap();
+      });
+
+      togglePinUnlockBtn.addEventListener("click", function () {
+        unlockPinDrag = !unlockPinDrag;
+        togglePinUnlockBtn.textContent = unlockPinDrag ? "🔓 Pins Unlocked" : "🔒 Pins Locked";
+        togglePinUnlockBtn.className = unlockPinDrag
+          ? "px-2 py-1 rounded bg-rose border border-peach text-[10px] font-display font-bold text-white cursor-pointer"
+          : "px-2 py-1 rounded bg-abyss/80 border border-white/25 hover:border-peach text-[10px] font-display font-bold text-sage cursor-pointer";
+        renderMinimap();
+      });
+
+      copyPinsBtn.addEventListener("click", function () {
+        const pinsData = INTERIOR_RENDERS.map(r => ({ slug: r.slug, floor: r.floor, cam: r.cam }));
+        const ta = document.createElement("textarea");
+        ta.value = JSON.stringify(pinsData, null, 2);
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast("✓ Saved & copied calibrated camera pin coordinates!");
+      });
+
+      // Pause off-screen slideshow & activate on-screen slideshow automatically
+      if ("IntersectionObserver" in window) {
+        const secObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (ent) {
+            if (ent.target.id === "exterior") {
+              extVisible = ent.isIntersecting;
+              restartExteriorAutoTimer();
+            } else if (ent.target.id === "interior") {
+              intVisible = ent.isIntersecting;
+              restartInteriorAutoTimer();
+            }
+          });
+        }, { threshold: 0.35 });
+        secObs.observe(document.getElementById("exterior"));
+        secObs.observe(document.getElementById("interior"));
+      } else {
+        intVisible = true;
+      }
+
+      document.querySelectorAll("[data-floor-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFloor = Number(btn.dataset.floorBtn);
+          renderMinimap();
+        });
+      });
+
+      document.getElementById("intPrevBtn").addEventListener("click", () => setInteriorShot(intIdx - 1));
+      document.getElementById("intNextBtn").addEventListener("click", () => setInteriorShot(intIdx + 1));
+      document.getElementById("intZoomBtn").addEventListener("click", () => openRenderModal(INTERIOR_RENDERS, intIdx, false));
+      intStageImg.addEventListener("click", () => openRenderModal(INTERIOR_RENDERS, intIdx, false));
+
+      function syncRenderStages() {
+        extStageImg.src = renderStore[EXTERIOR_RENDERS[extIdx].slug].stage;
+        intStageImg.src = renderStore[INTERIOR_RENDERS[intIdx].slug].stage;
+      }
+
+      /* -------------------------------------------------------------------------
+         11. FULLSCREEN ULTRA-HD SHEET & RENDER VIEWER (60FPS GPU TRANSITION + SHADED BACKDROP)
+         ------------------------------------------------------------------------- */
+      const renderModal = document.getElementById("renderModal");
+      const pzStage = document.getElementById("pzStage");
+      const pzImage = document.getElementById("pzImage");
+      const modalCount = document.getElementById("modalCount");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBackBoardBtn = document.getElementById("modalBackBoardBtn");
+      const modalToggleConceptBtn = document.getElementById("modalToggleConceptBtn");
+      const modalResetZoomBtn = document.getElementById("modalResetZoomBtn");
+      const conceptCompanionPanel = document.getElementById("conceptCompanionPanel");
+
+      let mList = null, mIdx = 0, mFromBoard = false, mClosing = false;
+      let mBase = 1, mZoom = 1, mX = 0, mY = 0, mW = 1920, mH = 1080;
+      let conceptRevealTimer = null;
+
+      // ResizeObserver ensures image centering & scale NEVER break when the Concept Survey/GFA drawer opens or closes
+      if ("ResizeObserver" in window) {
+        const stageRo = new ResizeObserver(function () {
+          if (renderModal.classList.contains("is-open") && !mClosing && mZoom === 1) {
+            fitModalImage();
+          }
+        });
+        stageRo.observe(pzStage);
+      }
+
+      function setModalConceptDrawerOpen(open, immediate) {
+        if (open) {
+          conceptCompanionPanel.hidden = false;
+          if (immediate) {
+            conceptCompanionPanel.classList.remove("is-closed");
+          } else {
+            requestAnimationFrame(function () {
+              conceptCompanionPanel.classList.remove("is-closed");
+            });
+          }
+        } else {
+          conceptCompanionPanel.classList.add("is-closed");
+          if (immediate) {
+            conceptCompanionPanel.hidden = true;
+          } else {
+            setTimeout(function () {
+              if (conceptCompanionPanel.classList.contains("is-closed")) {
+                conceptCompanionPanel.hidden = true;
+              }
+            }, 260);
+          }
+        }
+      }
+
+      function applyModalTransform() {
+        const s = mBase * mZoom;
+        pzImage.style.transform = `translate3d(${mX}px, ${mY}px, 0) scale(${s})`;
+        modalResetZoomBtn.textContent = `${Math.round(mZoom * 100)}%`;
+      }
+
+      function fitModalImage() {
+        if (!renderModal.classList.contains("is-open")) return;
+        const r = pzStage.getBoundingClientRect();
+        if (r.width < 20 || r.height < 20) return;
+        mW = pzImage.naturalWidth || 1920;
+        mH = pzImage.naturalHeight || 1080;
+        pzImage.style.width = mW + "px";
+        pzImage.style.height = mH + "px";
+        mBase = Math.max(0.05, Math.min((r.width - 44) / mW, (r.height - 36) / mH));
+        mZoom = 1;
+        mX = (r.width - mW * mBase) / 2;
+        mY = (r.height - mH * mBase) / 2;
+        applyModalTransform();
+      }
+
+      function loadModalSlide(fromRect) {
+        clearTimeout(conceptRevealTimer);
+        const item = mList[mIdx];
+        if (item.regionId) lastClickedBoardRegionId = item.regionId;
+        modalCount.textContent = `${String(mIdx + 1).padStart(2, "0")} / ${String(mList.length).padStart(2, "0")}`;
+        modalTitle.textContent = item.title;
+
+        const isConceptSlide = Boolean(mFromBoard && item.isConcept);
+        // Only show the Survey & Capacity/GFA button on the Concept region — zero extra diagrams elsewhere
+        modalToggleConceptBtn.hidden = !isConceptSlide;
+
+        if (isConceptSlide) {
+          // Reserve space in layout so the board's Concept crop zooms cleanly without jumping, then reveal companion panel AFTER zoom finishes
+          conceptCompanionPanel.hidden = false;
+          conceptCompanionPanel.classList.add("is-closed");
+        } else {
+          setModalConceptDrawerOpen(false, true);
+        }
+
+        const resolvedSrc = (typeof item.getCustomUrl === "function" ? item.getCustomUrl() : item.customUrl)
+          || (renderStore[item.slug] && renderStore[item.slug].max)
+          || "";
+
+        pzImage.onload = function () {
+          fitModalImage();
+
+          // Pure 60fps GPU-only FLIP entrance from clicked board region (only animates transform & opacity!)
+          if (fromRect && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const stageRect = pzStage.getBoundingClientRect();
+            const targetW = mW * mBase;
+            const targetH = mH * mBase;
+            const targetCenterX = stageRect.left + mX + targetW / 2;
+            const targetCenterY = stageRect.top + mY + targetH / 2;
+            const fromCenterX = fromRect.left + fromRect.width / 2;
+            const fromCenterY = fromRect.top + fromRect.height / 2;
+            const dx = fromCenterX - targetCenterX;
+            const dy = fromCenterY - targetCenterY;
+            const scale0 = Math.max(0.12, Math.min(0.92, Math.min(fromRect.width / Math.max(1, targetW), fromRect.height / Math.max(1, targetH))));
+
+            pzStage.style.transition = "none";
+            pzStage.style.opacity = "0.35";
+            pzStage.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale0})`;
+
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                pzStage.style.transition = "";
+                pzStage.style.opacity = "1";
+                pzStage.style.transform = "translate3d(0, 0, 0) scale(1)";
+              });
+            });
+
+            if (isConceptSlide) {
+              conceptRevealTimer = setTimeout(function () {
+                conceptCompanionPanel.classList.remove("is-closed");
+              }, 310);
+            }
+          } else {
+            pzStage.style.transition = "none";
+            pzStage.style.opacity = "1";
+            pzStage.style.transform = "translate3d(0, 0, 0) scale(1)";
+            if (isConceptSlide) {
+              conceptRevealTimer = setTimeout(function () {
+                conceptCompanionPanel.classList.remove("is-closed");
+              }, 120);
+            }
+          }
+        };
+        pzImage.src = resolvedSrc;
+        pzImage.alt = item.title;
+      }
+
+      function openRenderModal(list, idx, fromBoard, fromRect) {
+        mClosing = false;
+        mList = list;
+        mIdx = idx;
+        mFromBoard = Boolean(fromBoard);
+        modalBackBoardBtn.hidden = !mFromBoard;
+        renderModal.hidden = false;
+        renderModal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        loadModalSlide(fromRect);
+        requestAnimationFrame(function () {
+          renderModal.classList.add("is-visible");
+        });
+      }
+
+      function closeRenderModal() {
+        clearTimeout(conceptRevealTimer);
+        if (mClosing || !renderModal.classList.contains("is-open")) {
+          renderModal.classList.remove("is-open", "is-visible");
+          renderModal.hidden = true;
+          return;
+        }
+        mClosing = true;
+
+        const shouldFlipBack = mFromBoard && lastClickedBoardRegionId && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const targetBox = shouldFlipBack
+          ? boardHotspotLayer.querySelector(`[data-region-id="${lastClickedBoardRegionId}"]`)
+          : null;
+
+        renderModal.classList.remove("is-visible");
+
+        if (targetBox) {
+          const toRect = targetBox.getBoundingClientRect();
+          const stageRect = pzStage.getBoundingClientRect();
+          if (toRect.bottom > 0 && toRect.top < window.innerHeight && stageRect.width > 20) {
+            const curW = mW * mBase * mZoom;
+            const curH = mH * mBase * mZoom;
+            const curCenterX = stageRect.left + mX + curW / 2;
+            const curCenterY = stageRect.top + mY + curH / 2;
+            const dx = (toRect.left + toRect.width / 2) - curCenterX;
+            const dy = (toRect.top + toRect.height / 2) - curCenterY;
+            const scaleEnd = Math.max(0.12, Math.min(0.92, Math.min(toRect.width / Math.max(1, curW), toRect.height / Math.max(1, curH))));
+
+            pzStage.style.transition = "";
+            pzStage.style.opacity = "0";
+            pzStage.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scaleEnd})`;
+          }
+        }
+
+        setTimeout(function () {
+          renderModal.classList.remove("is-open");
+          renderModal.hidden = true;
+          pzStage.style.transition = "none";
+          pzStage.style.transform = "translate3d(0, 0, 0) scale(1)";
+          pzStage.style.opacity = "1";
+          conceptCompanionPanel.classList.add("is-closed");
+          conceptCompanionPanel.hidden = true;
+          mList = null;
+          mClosing = false;
+          document.body.style.overflow = "";
+          restartExteriorAutoTimer();
+          restartInteriorAutoTimer();
+        }, 260);
+      }
+
+      function stepModal(d) {
+        if (!mList) return;
+        mIdx = (mIdx + d + mList.length) % mList.length;
+        loadModalSlide();
+      }
+
+      function zoomModalBy(factor) {
+        if (!mList) return;
+        const r = pzStage.getBoundingClientRect();
+        const cx = r.width / 2, cy = r.height / 2;
+        const prev = mBase * mZoom;
+        mZoom = Math.min(8, Math.max(1, mZoom * factor));
+        const next = mBase * mZoom;
+        if (mZoom === 1) fitModalImage();
+        else {
+          mX = cx - ((cx - mX) / prev) * next;
+          mY = cy - ((cy - mY) / prev) * next;
+          applyModalTransform();
+        }
+      }
+
+      modalBackBoardBtn.addEventListener("click", closeRenderModal);
+      document.getElementById("modalCloseBtn").addEventListener("click", closeRenderModal);
+      document.getElementById("modalPrevBtn").addEventListener("click", () => stepModal(-1));
+      document.getElementById("modalNextBtn").addEventListener("click", () => stepModal(1));
+      document.getElementById("modalZoomInBtn").addEventListener("click", () => zoomModalBy(1.35));
+      document.getElementById("modalZoomOutBtn").addEventListener("click", () => zoomModalBy(1 / 1.35));
+      modalResetZoomBtn.addEventListener("click", fitModalImage);
+      modalToggleConceptBtn.addEventListener("click", function () {
+        const isClosed = conceptCompanionPanel.hidden || conceptCompanionPanel.classList.contains("is-closed");
+        setModalConceptDrawerOpen(isClosed);
+      });
+      document.getElementById("closeConceptPanelBtn").addEventListener("click", () => setModalConceptDrawerOpen(false));
+      window.addEventListener("resize", fitModalImage, { passive: true });
+
+      pzStage.addEventListener("wheel", function (e) {
+        if (!mList) return;
+        e.preventDefault();
+        const r = pzStage.getBoundingClientRect();
+        const cx = e.clientX - r.left, cy = e.clientY - r.top;
+        const prev = mBase * mZoom;
+        mZoom = Math.min(8, Math.max(1, mZoom * (e.deltaY < 0 ? 1.22 : 1 / 1.22)));
+        const next = mBase * mZoom;
+        if (mZoom === 1) {
+          fitModalImage();
+        } else {
+          mX = cx - ((cx - mX) / prev) * next;
+          mY = cy - ((cy - mY) / prev) * next;
+          applyModalTransform();
+        }
+      }, { passive: false });
+
+      let mDrag = false, mMoved = false, mdx = 0, mdy = 0, mox = 0, moy = 0;
+      pzStage.addEventListener("mousedown", function (e) {
+        if (e.target.closest("button")) return;
+        mDrag = true; mMoved = false; mdx = e.clientX; mdy = e.clientY; mox = mX; moy = mY;
+        pzStage.classList.add("is-panning");
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (!mDrag) return;
+        if (Math.hypot(e.clientX - mdx, e.clientY - mdy) > 5) mMoved = true;
+        if (mZoom <= 1.01) return;
+        mX = mox + (e.clientX - mdx);
+        mY = moy + (e.clientY - mdy);
+        applyModalTransform();
+      });
+      window.addEventListener("mouseup", function (e) {
+        if (mDrag && !mMoved && mZoom <= 1.01 && e.target === pzStage) {
+          // Clicking the shaded backdrop around the enlarged drawing closes smoothly back to the board
+          mDrag = false;
+          pzStage.classList.remove("is-panning");
+          closeRenderModal();
+          return;
+        }
+        mDrag = false;
+        pzStage.classList.remove("is-panning");
+      });
+
+      /* -------------------------------------------------------------------------
+         12. STRICT EXACT-SLUG LOCAL FOLDER & BOARD FILE LOADER
+             Fixes `atrium` vs `atrium-2nd` collision + loads all 17 drawings + board!
+         ------------------------------------------------------------------------- */
+      const renderSlugLookup = {};
+      EXTERIOR_RENDERS.concat(INTERIOR_RENDERS).forEach(r => {
+        renderSlugLookup[r.slug.toLowerCase()] = r.slug;
+      });
+
+      const drawingSlugLookup = {};
+      DRAWINGS_LIST.forEach(d => {
+        drawingSlugLookup[d.slug.toLowerCase()] = d.slug;
+      });
+
+      function showToast(msg) {
+        const t = document.getElementById("assetToast");
+        t.textContent = msg;
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 5200);
+      }
+
+      function ingestLocalAssets(fileList) {
+        const matchedRenders = new Set();
+        const matchedDrawings = new Set();
+        let boardLoadedName = "";
+        let aerialLoadedName = "";
+
+        Array.from(fileList).forEach(function (file) {
+          if (!file || !file.name) return;
+          const cleanName = file.name.split(/[\\/]/).pop();
+          const lower = cleanName.toLowerCase();
+          if (!/\.(webp|png|jpe?g|avif)$/i.test(lower)) return;
+
+          const { baseSlug, res } = parseFilenameSlugAndRes(cleanName);
+          const url = URL.createObjectURL(file);
+
+          // 0. DEDICATED BIRD'S-EYE AERIAL INTRO MATCH (`aerial*`, `bird*`, `drone*`, `campus-aerial*`, `shuvuu*`, `intro*`)
+          if (/(aerial|bird|drone|shuvuu|intro[-_ ]?campus|campus[-_ ]?aerial)/i.test(baseSlug)) {
+            setAerialIntroImage(url, true);
+            aerialLoadedName = cleanName;
+            return;
+          }
+
+          // Optional golden-hour alias (`golden-hour*`) maps directly to Shot 01 (`ext-01`)
+          if (/golden[-_ ]?hour/i.test(baseSlug)) {
+            registerRealRenderUrl("ext-01", url, res);
+            matchedRenders.add("ext-01");
+            return;
+          }
+
+          // 1. STRICT EXACT RENDER SLUG MATCH (`atrium-2nd` === `atrium-2nd`, NEVER collides with `atrium`)
+          if (Object.prototype.hasOwnProperty.call(renderSlugLookup, baseSlug)) {
+            const exactRenderSlug = renderSlugLookup[baseSlug];
+            registerRealRenderUrl(exactRenderSlug, url, res);
+            matchedRenders.add(exactRenderSlug);
+            if (exactRenderSlug === "iso" && !isDedicatedAerialLoaded) {
+              setAerialIntroImage(url, false);
+            }
+            return;
+          }
+
+          // 2. STRICT EXACT DRAWING SLUG MATCH (all 17 drawings + automatic transparent floor plan PNGs)
+          if (Object.prototype.hasOwnProperty.call(drawingSlugLookup, baseSlug)) {
+            const exactDrawingSlug = drawingSlugLookup[baseSlug];
+            registerRealDrawingUrl(exactDrawingSlug, url, res);
+            matchedDrawings.add(exactDrawingSlug);
+            return;
+          }
+
+          // 3. PRESENTATION BOARD IMAGE MATCH (`DESIGN UNIVERSITY DONE.jpg`, `board.jpg`, `board.webp`, etc.)
+          if (/(university[-_ ]?done|done|board|preview|sambar|panel|sheet)/i.test(baseSlug) && !/site_preview/i.test(baseSlug)) {
+            isRealBoardLoaded = true;
+            intactBoardImg.src = url;
+            boardLoadedName = cleanName;
+            boardStatusNote.textContent = `Loaded "${cleanName}" · Click any component region to inspect in Ultra-HD`;
+            return;
+          }
+
+          // 4. Optional standalone custom floor plan filenames (`l1.png`, `1f.png`, etc.)
+          if (/^(l1|1f|floor[-_ ]?1|ground[-_ ]?floor)$/i.test(baseSlug)) {
+            processAndStoreRealFloorPlan(1, url, res);
+          } else if (/^(l2|2f|floor[-_ ]?2|second[-_ ]?floor)$/i.test(baseSlug)) {
+            processAndStoreRealFloorPlan(2, url, res);
+          } else if (/^(l3|3f|floor[-_ ]?3|third[-_ ]?floor)$/i.test(baseSlug)) {
+            processAndStoreRealFloorPlan(3, url, res);
+          }
+        });
+
+        if (matchedRenders.size > 0) syncRenderStages();
+        if (!isRealBoardLoaded && (matchedDrawings.size > 0 || matchedRenders.size > 0)) {
+          scheduleCompositeBoardRefresh();
+        }
+
+        const summary = [];
+        if (aerialLoadedName) summary.push(`Aerial Intro (${aerialLoadedName})`);
+        if (boardLoadedName) summary.push(`Board (${boardLoadedName})`);
+        if (matchedRenders.size > 0) summary.push(`${matchedRenders.size}/15 Renders`);
+        if (matchedDrawings.size > 0) summary.push(`${matchedDrawings.size}/17 Drawings`);
+        if (summary.length > 0) {
+          showToast(`✓ Loaded ${summary.join(" · ")}`);
+        }
+      }
+
+      document.getElementById("pickAerialDirectBtn").addEventListener("click", () => document.getElementById("aerialFileInput").click());
+      document.getElementById("aerialFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setAerialIntroImage(URL.createObjectURL(file), true);
+        showToast(`✓ Loaded Bird's-Eye Aerial Intro: ${file.name}`);
+      });
+      document.getElementById("pickFolderBtn").addEventListener("click", () => document.getElementById("folderInput").click());
+      document.getElementById("dismissLoaderBtn").addEventListener("click", () => {
+        document.getElementById("localLoaderHelper").hidden = true;
+      });
+      document.getElementById("folderInput").addEventListener("change", e => {
+        if (e.target.files && e.target.files.length) ingestLocalAssets(e.target.files);
+      });
+      document.getElementById("multiFilesInput").addEventListener("change", e => {
+        if (e.target.files && e.target.files.length) ingestLocalAssets(e.target.files);
+      });
+
+      function readDroppedEntry(entry) {
+        return new Promise(function (resolve) {
+          if (!entry) { resolve([]); return; }
+          if (entry.isFile) entry.file(f => resolve([f]), () => resolve([]));
+          else if (entry.isDirectory) {
+            const reader = entry.createReader();
+            const all = [];
+            (function step() {
+              reader.readEntries(batch => {
+                if (!batch.length) Promise.all(all.map(readDroppedEntry)).then(r => resolve(r.flat()));
+                else { all.push.apply(all, batch); step(); }
+              }, () => resolve([]));
+            })();
+          } else resolve([]);
+        });
+      }
+
+      window.addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("is-dragging"); });
+      window.addEventListener("dragleave", e => { if (e.relatedTarget === null) document.body.classList.remove("is-dragging"); });
+      window.addEventListener("drop", e => {
+        e.preventDefault();
+        document.body.classList.remove("is-dragging");
+        const items = e.dataTransfer && e.dataTransfer.items;
+        if (items && items.length && items[0].webkitGetAsEntry) {
+          const jobs = [];
+          for (let i = 0; i < items.length; i++) {
+            const ent = items[i].webkitGetAsEntry();
+            if (ent) jobs.push(readDroppedEntry(ent));
+          }
+          Promise.all(jobs).then(res => ingestLocalAssets(res.flat()));
+        } else if (e.dataTransfer && e.dataTransfer.files) {
+          ingestLocalAssets(e.dataTransfer.files);
+        }
+      });
+
+      /* Swipe & Keyboard Navigation */
+      function bindSwipe(el, nextFn, prevFn) {
+        let x0 = null, y0 = null;
+        el.addEventListener("touchstart", e => {
+          if (e.touches.length !== 1) { x0 = null; return; }
+          x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+        }, { passive: true });
+        el.addEventListener("touchend", e => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) nextFn(); else prevFn();
+          }
+          x0 = null;
+        }, { passive: true });
+      }
+      bindSwipe(document.getElementById("exterior"), () => setExteriorShot(extIdx + 1), () => setExteriorShot(extIdx - 1));
+      bindSwipe(document.getElementById("interior"), () => setInteriorShot(intIdx + 1), () => setInteriorShot(intIdx - 1));
+
+      document.addEventListener("keydown", function (e) {
+        if (renderModal.classList.contains("is-open")) {
+          if (e.key === "Escape") closeRenderModal();
+          else if (e.key === "ArrowRight") stepModal(1);
+          else if (e.key === "ArrowLeft") stepModal(-1);
+          return;
+        }
+        if (e.key === "Escape") {
+          setBriefOpen(false);
+        }
+      });
+
+      /* -------------------------------------------------------------------------
+         13. BOOTSTRAP V8 PORTFOLIO WITH QR AERIAL CLOUD HOOK
+         ------------------------------------------------------------------------- */
+      closeRenderModal();
+      initFallbacks();
+      buildExteriorIndicators();
+      setExteriorShot(0, true);
+      buildBoardRegionsAndPills();
+      buildInteriorPills();
+      setInteriorShot(0, true);
+      updateHeaderContrastOnScroll();
+      openAerialIntroScreen();
+      probeHostedFiles();
+    })();
+  </script>
+</body>
+</html>
